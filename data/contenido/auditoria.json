@@ -1,0 +1,614 @@
+{
+  "1.1": {
+    "prueba": "Inspeccionar el inventario y compararlo con una muestra de equipos vistos en la red y en los arriendos DHCP.",
+    "riesgo": "Equipos desconocidos o sin responsable que nadie revisa, parchea ni protege."
+  },
+  "1.2": {
+    "prueba": "Revisar el procedimiento de equipos no autorizados y rastrear en los registros el último caso detectado.",
+    "riesgo": "Dispositivos particulares conectados a la red institucional sin control ni trazabilidad."
+  },
+  "1.3": {
+    "prueba": "Solicitar el último barrido de descubrimiento y repetir un escaneo controlado en un segmento autorizado.",
+    "riesgo": "Activos ocultos que no aparecen en el inventario y quedan fuera de la gestión de seguridad."
+  },
+  "1.4": {
+    "prueba": "Comparar la exportación DHCP de la última semana con el inventario y verificar cómo se cargan los cambios.",
+    "riesgo": "Inventario desactualizado que deja equipos nuevos sin dueño ni revisión."
+  },
+  "1.5": {
+    "prueba": "Verificar que la herramienta de descubrimiento pasivo esté activa y revisar una muestra de alertas generadas.",
+    "riesgo": "Equipos que se conectan sin generar tráfico de sondeo y nunca se detectan."
+  },
+  "2.1": {
+    "prueba": "Inspeccionar el inventario de software y cruzarlo con una muestra de programas instalados en tres equipos.",
+    "riesgo": "Programas sin licencia o sin soporte que introducen fallas y sanciones legales."
+  },
+  "2.2": {
+    "prueba": "Revisar la lista de software autorizado y confirmar con el fabricante el fin de soporte de una muestra.",
+    "riesgo": "Aplicaciones sin actualizaciones de seguridad que quedan expuestas a fallas conocidas."
+  },
+  "2.3": {
+    "prueba": "Revisar el procedimiento de bloqueo y verificar en un equipo si un programa no autorizado se impide o se reporta.",
+    "riesgo": "Software no aprobado ejecutándose en la red, con origen y propósito desconocidos."
+  },
+  "2.4": {
+    "prueba": "Solicitar el reporte de la herramienta automática y compararlo con el inventario manual de una sede.",
+    "riesgo": "Inventario de software incompleto por depender de revisión manual esporádica."
+  },
+  "2.5": {
+    "prueba": "Intentar instalar un programa fuera de la lista autorizada en un equipo de prueba y revisar el control aplicado.",
+    "riesgo": "Instalación libre de programas que amplían la superficie de ataque."
+  },
+  "2.6": {
+    "prueba": "Revisar el inventario de bibliotecas y verificar en un aplicativo si se bloquean versiones no aprobadas.",
+    "riesgo": "Bibliotecas vulnerables o sin mantenimiento usadas dentro de las aplicaciones."
+  },
+  "2.7": {
+    "prueba": "Revisar el control de scripts y comprobar en un servidor si se registra y restringe su ejecución.",
+    "riesgo": "Scripts sin revisión que ejecutan acciones no autorizadas con privilegios del sistema."
+  },
+  "3.1": {
+    "prueba": "Inspeccionar el proceso documentado y verificar con el responsable cómo se aprueba el tratamiento de un dato nuevo.",
+    "riesgo": "Datos personales tratados sin reglas claras de uso, acceso y eliminación."
+  },
+  "3.2": {
+    "prueba": "Comparar el inventario de datos con una muestra de bases, archivos compartidos y servicios en la nube.",
+    "riesgo": "Datos sensibles almacenados en lugares que la entidad no conoce ni protege."
+  },
+  "3.3": {
+    "prueba": "Revisar los permisos efectivos de una carpeta sensible y verificar que solo accedan las cuentas autorizadas.",
+    "riesgo": "Acceso indebido a información reservada por permisos amplios o heredados."
+  },
+  "3.4": {
+    "prueba": "Verificar la tabla de retención y comprobar en una base si los datos vencidos se eliminan o archivan.",
+    "riesgo": "Conservación indefinida de datos que ya no se necesitan, con exposición y costo adicional."
+  },
+  "3.5": {
+    "prueba": "Revisar el procedimiento de borrado y verificar en un disco dado de baja si los datos fueron eliminados de forma segura.",
+    "riesgo": "Recuperación de información sensible desde equipos o medios dados de baja."
+  },
+  "3.6": {
+    "prueba": "Verificar en una muestra de portátiles si el disco está cifrado y si la clave se custodia de forma segura.",
+    "riesgo": "Lectura de datos corporativos tras la pérdida o robo de un equipo."
+  },
+  "3.7": {
+    "prueba": "Revisar el esquema de clasificación y comprobar que una muestra de documentos tenga la etiqueta asignada.",
+    "riesgo": "Datos tratados con el mismo nivel de protección sin importar su sensibilidad."
+  },
+  "3.8": {
+    "prueba": "Solicitar los diagramas de flujo y contrastarlos con una consulta real a la base de datos y sus copias.",
+    "riesgo": "Datos que viajan a terceros o servicios no previstos y sin control."
+  },
+  "3.9": {
+    "prueba": "Conectar una memoria USB de prueba y verificar si exige cifrado o bloquea su uso.",
+    "riesgo": "Pérdida de información sensible por medios extraíbles sin protección."
+  },
+  "3.10": {
+    "prueba": "Revisar la configuración TLS de un servicio expuesto y comprobar que no acepte protocolos débiles.",
+    "riesgo": "Interceptación de datos en tránsito por redes inseguras o protocolos obsoletos."
+  },
+  "3.11": {
+    "prueba": "Inspeccionar una base de datos sensible y verificar el cifrado en reposo y la custodia de llaves.",
+    "riesgo": "Lectura directa de archivos o respaldos sustraídos sin necesidad de credenciales."
+  },
+  "3.12": {
+    "prueba": "Revisar la segmentación de los servidores con datos sensibles y verificar las reglas de firewall aplicadas.",
+    "riesgo": "Acceso lateral desde un equipo comprometido hacia las bases de datos críticas."
+  },
+  "3.13": {
+    "prueba": "Revisar la herramienta de prevención de fuga y probar el envío de un dato marcado como sensible.",
+    "riesgo": "Salida de información confidencial por correo, USB o servicios en la nube sin alerta."
+  },
+  "3.14": {
+    "prueba": "Consultar los registros de acceso a una base sensible y verificar que incluyan usuario, fecha y acción.",
+    "riesgo": "Accesos indebidos a datos sensibles que no se pueden investigar ni demostrar."
+  },
+  "4.1": {
+    "prueba": "Inspeccionar el proceso de configuración segura y comparar una imagen maestra con la línea base definida.",
+    "riesgo": "Equipos configurados de forma distinta y con servicios abiertos por descuido."
+  },
+  "4.2": {
+    "prueba": "Revisar la configuración de un router y un switch contra la línea base aprobada.",
+    "riesgo": "Equipos de red con claves por defecto, servicios innecesarios o reglas demasiado amplias."
+  },
+  "4.3": {
+    "prueba": "Dejar un equipo sin uso y medir el tiempo que tarda en bloquear la sesión.",
+    "riesgo": "Acceso a la sesión abierta de un usuario que se retira del puesto."
+  },
+  "4.4": {
+    "prueba": "Revisar las reglas del firewall de un servidor y verificar que solo estén abiertos los puertos necesarios.",
+    "riesgo": "Servicios expuestos innecesariamente y accesibles desde redes no confiables."
+  },
+  "4.5": {
+    "prueba": "Verificar en una muestra de equipos que el firewall esté activo y con reglas administradas por la entidad.",
+    "riesgo": "Equipos de usuario expuestos a conexiones entrantes no deseadas."
+  },
+  "4.6": {
+    "prueba": "Revisar cómo se aprovisiona un equipo nuevo y verificar que reciba la configuración segura antes de conectarse.",
+    "riesgo": "Activos que entran a producción con configuraciones débiles o sin inventario."
+  },
+  "4.7": {
+    "prueba": "Buscar cuentas y claves por defecto en una muestra de equipos y aplicaciones, y verificar que se hayan cambiado.",
+    "riesgo": "Ingreso con credenciales conocidas públicamente a equipos y aplicaciones."
+  },
+  "4.8": {
+    "prueba": "Listar los servicios activos de un servidor y verificar que cada uno tenga justificación y responsable.",
+    "riesgo": "Servicios olvidados que amplían la superficie de ataque y no reciben parches."
+  },
+  "4.9": {
+    "prueba": "Revisar los servidores DNS configurados en una muestra de equipos y validar que sean los institucionales.",
+    "riesgo": "Redirección de consultas a servidores maliciosos y filtrado de seguridad evadido."
+  },
+  "4.10": {
+    "prueba": "Dejar un portátil cerrado y sin uso y verificar que se bloquee automáticamente.",
+    "riesgo": "Acceso al equipo y a sus datos por pérdida o robo."
+  },
+  "4.11": {
+    "prueba": "Verificar que el borrado remoto esté habilitado y probarlo en un equipo de prueba autorizado.",
+    "riesgo": "Información corporativa retenida en un equipo perdido o robado."
+  },
+  "4.12": {
+    "prueba": "Revisar en una muestra de celulares la separación entre perfil laboral y personal.",
+    "riesgo": "Mezcla de datos personales y corporativos que impide borrar solo lo de la entidad."
+  },
+  "5.1": {
+    "prueba": "Comparar el inventario de cuentas con el directorio activo o el sistema de identidades.",
+    "riesgo": "Cuentas olvidadas o compartidas que nadie revisa ni desactiva."
+  },
+  "5.2": {
+    "prueba": "Revisar la política de contraseñas y verificar que el sistema impida reutilizar claves anteriores.",
+    "riesgo": "Uso de la misma clave en varios servicios y compromiso en cadena."
+  },
+  "5.3": {
+    "prueba": "Listar cuentas sin inicio de sesión en los últimos 45 días y verificar si están deshabilitadas.",
+    "riesgo": "Cuentas inactivas que siguen habilitadas y sirven de puerta de entrada."
+  },
+  "5.4": {
+    "prueba": "Revisar el grupo de administradores y verificar que cada persona use una cuenta distinta para tareas diarias.",
+    "riesgo": "Uso de privilegios de administrador para correo y navegación, con riesgo de compromiso total."
+  },
+  "5.5": {
+    "prueba": "Inspeccionar el inventario de cuentas de servicio y verificar dueño, propósito y rotación de claves.",
+    "riesgo": "Cuentas de servicio sin dueño con claves fijas y privilegios excesivos."
+  },
+  "5.6": {
+    "prueba": "Verificar que las cuentas se creen y retiren desde un solo sistema y revisar una muestra de cambios.",
+    "riesgo": "Cuentas duplicadas o sin control central que quedan activas tras un retiro."
+  },
+  "6.1": {
+    "prueba": "Revisar una solicitud de acceso reciente y verificar aprobación, justificación y registro.",
+    "riesgo": "Accesos concedidos sin autorización ni trazabilidad."
+  },
+  "6.2": {
+    "prueba": "Revisar el retiro de un exempleado y confirmar que sus accesos se cerraron el mismo día.",
+    "riesgo": "Acceso de personas retiradas a sistemas y datos de la entidad."
+  },
+  "6.3": {
+    "prueba": "Intentar ingresar a una aplicación expuesta a internet sin segundo factor y revisar la bitácora.",
+    "riesgo": "Suplantación de identidad con solo usuario y contraseña."
+  },
+  "6.4": {
+    "prueba": "Verificar la configuración de la VPN y confirmar que exija segundo factor además de la clave.",
+    "riesgo": "Ingreso remoto a la red con credenciales robadas."
+  },
+  "6.5": {
+    "prueba": "Revisar el acceso administrativo a servidores y confirmar que exija MFA en un canal separado.",
+    "riesgo": "Toma de control de la infraestructura con una cuenta administrativa comprometida."
+  },
+  "6.6": {
+    "prueba": "Revisar el inventario de sistemas de autenticación y verificar que cada uno tenga responsable y versión soportada.",
+    "riesgo": "Sistemas de autenticación olvidados con configuraciones débiles o sin soporte."
+  },
+  "6.7": {
+    "prueba": "Verificar que el control de acceso se administre desde un directorio central y no en cada aplicación.",
+    "riesgo": "Permisos inconsistentes entre sistemas y difíciles de retirar."
+  },
+  "6.8": {
+    "prueba": "Comparar los roles definidos con los permisos reales de una muestra de usuarios.",
+    "riesgo": "Exceso de permisos por roles mal asignados o acumulados."
+  },
+  "7.1": {
+    "prueba": "Revisar el proceso de gestión de vulnerabilidades y el último ciclo completo de detección y cierre.",
+    "riesgo": "Fallas conocidas que se acumulan sin dueño ni fecha de corrección."
+  },
+  "7.2": {
+    "prueba": "Solicitar la matriz de remediación y verificar los plazos comprometidos según la severidad.",
+    "riesgo": "Vulnerabilidades detectadas que nunca se corrigen por falta de responsables y plazos."
+  },
+  "7.3": {
+    "prueba": "Verificar en una muestra de servidores y equipos la configuración de actualizaciones automáticas.",
+    "riesgo": "Sistemas operativos desactualizados y expuestos a fallas ya publicadas."
+  },
+  "7.4": {
+    "prueba": "Revisar la herramienta de despliegue y confirmar que actualice aplicaciones y navegadores de forma automática.",
+    "riesgo": "Aplicaciones con fallas conocidas por actualizaciones manuales que nadie hace."
+  },
+  "7.5": {
+    "prueba": "Solicitar el último escaneo interno y verificar su frecuencia, alcance y tratamiento de hallazgos.",
+    "riesgo": "Equipos internos vulnerables que no se detectan hasta que ocurre un incidente."
+  },
+  "7.6": {
+    "prueba": "Revisar el escaneo externo mensual y comprobar que cubra todos los servicios publicados a internet.",
+    "riesgo": "Servicios expuestos con fallas visibles desde internet y sin seguimiento."
+  },
+  "7.7": {
+    "prueba": "Tomar una muestra de hallazgos y verificar evidencia de corrección y nueva prueba.",
+    "riesgo": "Hallazgos marcados como cerrados sin corrección real ni verificación."
+  },
+  "8.1": {
+    "prueba": "Inspeccionar el proceso de registros y verificar qué eventos, fuentes y plazos de retención cubre.",
+    "riesgo": "Falta de registros para investigar incidentes y demostrar acciones."
+  },
+  "8.2": {
+    "prueba": "Revisar una muestra de fuentes críticas y confirmar que envíen registros al repositorio central.",
+    "riesgo": "Puntos ciegos en servidores, firewall o aplicaciones críticas."
+  },
+  "8.3": {
+    "prueba": "Revisar el uso de disco del repositorio y la alerta configurada antes de llegar al límite.",
+    "riesgo": "Pérdida de registros por almacenamiento lleno justo cuando se necesitan."
+  },
+  "8.4": {
+    "prueba": "Comparar la hora de tres equipos con una fuente NTP confiable.",
+    "riesgo": "Registros con horas distintas que impiden reconstruir un incidente."
+  },
+  "8.5": {
+    "prueba": "Verificar que los registros incluyan usuario, origen, destino, resultado y marca de tiempo.",
+    "riesgo": "Registros incompletos que no permiten identificar al responsable de una acción."
+  },
+  "8.6": {
+    "prueba": "Revisar si el servidor DNS registra consultas y las envía al repositorio central.",
+    "riesgo": "Consultas a dominios maliciosos que pasan sin dejar rastro."
+  },
+  "8.7": {
+    "prueba": "Verificar en el proxy o firewall los registros de URL y su retención.",
+    "riesgo": "Navegación hacia sitios peligrosos sin evidencia para la investigación."
+  },
+  "8.8": {
+    "prueba": "Revisar en una muestra de servidores la captura de líneas de comando ejecutadas.",
+    "riesgo": "Comandos maliciosos ejecutados sin registro ni posibilidad de atribución."
+  },
+  "8.9": {
+    "prueba": "Comprobar que los registros de varias fuentes lleguen a un repositorio central con acceso restringido.",
+    "riesgo": "Registros dispersos, manipulables y difíciles de correlacionar."
+  },
+  "8.10": {
+    "prueba": "Verificar la política de retención y calcular el espacio necesario para cumplirla.",
+    "riesgo": "Pérdida de evidencia por borrado automático antes del plazo legal o institucional."
+  },
+  "8.11": {
+    "prueba": "Solicitar las revisiones periódicas de registros y verificar alertas abiertas y cerradas.",
+    "riesgo": "Eventos sospechosos registrados que nadie revisa y pasan inadvertidos."
+  },
+  "8.12": {
+    "prueba": "Revisar qué registros entregan los proveedores críticos y si se integran al repositorio central.",
+    "riesgo": "Incidentes en servicios tercerizados sin evidencia ni seguimiento."
+  },
+  "9.1": {
+    "prueba": "Revisar la versión de navegador y cliente de correo en una muestra de equipos y su fecha de soporte.",
+    "riesgo": "Navegadores y clientes sin parches con fallas conocidas y explotables."
+  },
+  "9.2": {
+    "prueba": "Verificar que el filtrado DNS esté activo en la red y en los equipos remotos.",
+    "riesgo": "Resolución de dominios maliciosos que evade los filtros de la entidad."
+  },
+  "9.3": {
+    "prueba": "Revisar la política de filtrado de URL y probar el bloqueo de una categoría restringida.",
+    "riesgo": "Acceso a sitios de riesgo desde la red institucional sin control."
+  },
+  "9.4": {
+    "prueba": "Revisar las extensiones instaladas en una muestra de navegadores y su aprobación.",
+    "riesgo": "Extensiones maliciosas o sin control que leen datos y sesiones."
+  },
+  "9.5": {
+    "prueba": "Consultar el registro DMARC del dominio y verificar la política aplicada y los reportes.",
+    "riesgo": "Suplantación del dominio institucional en campañas de phishing."
+  },
+  "9.6": {
+    "prueba": "Probar el envío de un tipo de archivo bloqueado y verificar la acción del correo o proxy.",
+    "riesgo": "Archivos ejecutables o comprimidos peligrosos que llegan al usuario."
+  },
+  "9.7": {
+    "prueba": "Revisar la configuración del antimalware del correo y los registros de detección recientes.",
+    "riesgo": "Malware entregado por correo antes de llegar al equipo del usuario."
+  },
+  "10.1": {
+    "prueba": "Verificar en una muestra de equipos y servidores que el antimalware esté activo y actualizado.",
+    "riesgo": "Ejecución de malware en equipos sin protección o con el antivirus apagado."
+  },
+  "10.2": {
+    "prueba": "Revisar la fecha de las firmas y la configuración de actualización automática.",
+    "riesgo": "Detección tardía de amenazas nuevas por firmas viejas."
+  },
+  "10.3": {
+    "prueba": "Conectar una USB con un archivo de prueba y verificar que no se ejecute automáticamente.",
+    "riesgo": "Infección automática al conectar medios extraíbles."
+  },
+  "10.4": {
+    "prueba": "Conectar una USB de prueba y confirmar que el antimalware la escanee antes de abrirla.",
+    "riesgo": "Malware en medios extraíbles que entra sin ser revisado."
+  },
+  "10.5": {
+    "prueba": "Revisar en una muestra de equipos la configuración de protección contra exploits del sistema.",
+    "riesgo": "Aprovechamiento de fallas de software para ejecutar código malicioso."
+  },
+  "10.6": {
+    "prueba": "Comprobar que la consola central reporte el estado de los equipos y las alertas de malware.",
+    "riesgo": "Equipos sin antimalware o con fallas que nadie detecta a tiempo."
+  },
+  "10.7": {
+    "prueba": "Revisar si la solución usa análisis de comportamiento y revisar una detección reciente.",
+    "riesgo": "Amenazas desconocidas que evaden la detección por firmas."
+  },
+  "11.1": {
+    "prueba": "Inspeccionar el proceso de recuperación y verificar roles, frecuencia y responsables de las copias.",
+    "riesgo": "Recuperación improvisada que alarga la interrupción y pierde datos."
+  },
+  "11.2": {
+    "prueba": "Revisar la programación de copias y el registro del último trabajo exitoso.",
+    "riesgo": "Pérdida de datos por copias que no se ejecutan o fallan sin aviso."
+  },
+  "11.3": {
+    "prueba": "Verificar que los respaldos estén cifrados y que el acceso requiera autenticación y registro.",
+    "riesgo": "Robo o alteración de los respaldos y pérdida definitiva de la información."
+  },
+  "11.4": {
+    "prueba": "Revisar la copia aislada o inmutable y confirmar que no sea accesible desde la red principal.",
+    "riesgo": "Ransomware que cifra también los respaldos y deja a la entidad sin recuperación."
+  },
+  "11.5": {
+    "prueba": "Solicitar el acta de la última prueba de restauración y verificar tiempos y resultados.",
+    "riesgo": "Descubrir en pleno incidente que las copias no sirven o tardan demasiado."
+  },
+  "12.1": {
+    "prueba": "Revisar el inventario de equipos de red y su estado de soporte y actualización.",
+    "riesgo": "Equipos de red sin parches que comprometen toda la comunicación."
+  },
+  "12.2": {
+    "prueba": "Revisar la arquitectura de red y verificar la separación de segmentos críticos.",
+    "riesgo": "Red plana que permite el movimiento libre de un atacante."
+  },
+  "12.3": {
+    "prueba": "Verificar el cambio de claves, la restricción de administración y el registro de cambios en equipos de red.",
+    "riesgo": "Equipos de red con accesos débiles y configuraciones sin control."
+  },
+  "12.4": {
+    "prueba": "Comparar los diagramas con la red real y verificar su fecha de actualización.",
+    "riesgo": "Decisiones de seguridad basadas en una red que ya no existe."
+  },
+  "12.5": {
+    "prueba": "Verificar que el acceso a equipos de red use autenticación central y registre comandos.",
+    "riesgo": "Accesos locales no trazables a routers y switches."
+  },
+  "12.6": {
+    "prueba": "Revisar los protocolos de administración habilitados y desactivar los inseguros en una prueba controlada.",
+    "riesgo": "Credenciales y configuraciones viajando sin cifrar por la red."
+  },
+  "12.7": {
+    "prueba": "Revisar la configuración de acceso remoto y verificar VPN con autenticación central y MFA.",
+    "riesgo": "Conexión directa de equipos remotos a la red interna sin control."
+  },
+  "12.8": {
+    "prueba": "Verificar si las tareas administrativas se hacen desde equipos dedicados y restringidos.",
+    "riesgo": "Administración desde equipos de uso diario con correo y navegación expuestos."
+  },
+  "13.1": {
+    "prueba": "Verificar que las alertas de seguridad lleguen a un solo equipo con responsable y turno definido.",
+    "riesgo": "Alertas dispersas que nadie atiende y eventos críticos sin respuesta."
+  },
+  "13.2": {
+    "prueba": "Revisar en una muestra de servidores la instalación y el estado del sensor de intrusiones.",
+    "riesgo": "Actividad maliciosa dentro del servidor sin detección ni evidencia."
+  },
+  "13.3": {
+    "prueba": "Revisar los sensores de red, su cobertura y una muestra de alertas generadas.",
+    "riesgo": "Movimiento lateral y tráfico malicioso que pasa sin ser detectado."
+  },
+  "13.4": {
+    "prueba": "Revisar las reglas entre segmentos y probar una conexión no permitida desde un equipo autorizado.",
+    "riesgo": "Propagación de un ataque desde un segmento débil hacia los sistemas críticos."
+  },
+  "13.5": {
+    "prueba": "Verificar el control de acceso de equipos remotos y el registro de su estado de seguridad.",
+    "riesgo": "Equipos remotos comprometidos que se conectan como si estuvieran sanos."
+  },
+  "13.6": {
+    "prueba": "Revisar si los equipos de red envían registros de flujo y su retención.",
+    "riesgo": "Comunicaciones anómalas sin evidencia para investigar su origen y destino."
+  },
+  "13.7": {
+    "prueba": "Revisar la configuración de prevención de intrusiones en servidores y una detección bloqueada.",
+    "riesgo": "Explotación de fallas en el servidor que solo se detecta cuando ya hubo daño."
+  },
+  "13.8": {
+    "prueba": "Verificar el modo de operación del sensor de prevención y una muestra de bloqueos.",
+    "riesgo": "Ataques de red que atraviesan el perímetro sin ser bloqueados."
+  },
+  "13.9": {
+    "prueba": "Revisar el control de acceso por puerto y probar que un equipo no autorizado quede aislado.",
+    "riesgo": "Equipos ajenos que se conectan a puertos activos y acceden a la red interna."
+  },
+  "13.10": {
+    "prueba": "Revisar el filtrado de aplicaciones y verificar el bloqueo de una aplicación no permitida.",
+    "riesgo": "Aplicaciones de riesgo que evaden los controles por usar puertos permitidos."
+  },
+  "13.11": {
+    "prueba": "Revisar los umbrales de alerta y comparar el volumen de eventos con la capacidad de respuesta.",
+    "riesgo": "Fatiga por exceso de alertas o fallas críticas ocultas entre el ruido."
+  },
+  "14.1": {
+    "prueba": "Revisar el programa de concientización y la evidencia de participación del último año.",
+    "riesgo": "Personas sin criterio para reconocer y reportar una amenaza."
+  },
+  "14.2": {
+    "prueba": "Revisar el contenido y los resultados de la última campaña de ingeniería social simulada.",
+    "riesgo": "Caída ante correos o llamadas fraudulentas que entregan accesos."
+  },
+  "14.3": {
+    "prueba": "Verificar que la capacitación cubra claves robustas, MFA y manejo de credenciales.",
+    "riesgo": "Claves débiles o compartidas que facilitan el acceso no autorizado."
+  },
+  "14.4": {
+    "prueba": "Revisar la capacitación sobre clasificación, manejo y disposición de datos.",
+    "riesgo": "Datos sensibles expuestos por desconocimiento de las reglas de manejo."
+  },
+  "14.5": {
+    "prueba": "Verificar la capacitación sobre publicación accidental de datos en correos, chats y redes.",
+    "riesgo": "Fuga de información por errores cotidianos sin intención maliciosa."
+  },
+  "14.6": {
+    "prueba": "Revisar si las personas conocen el canal y los pasos para reportar un incidente.",
+    "riesgo": "Incidentes que se ocultan o se reportan tarde y aumentan el daño."
+  },
+  "14.7": {
+    "prueba": "Verificar la capacitación sobre señales de equipos y programas desactualizados.",
+    "riesgo": "Equipos vulnerables que siguen en uso porque nadie reporta su estado."
+  },
+  "14.8": {
+    "prueba": "Revisar la capacitación sobre Wi-Fi público, redes ajenas y uso de VPN.",
+    "riesgo": "Conexión desde redes inseguras que expone credenciales y datos."
+  },
+  "14.9": {
+    "prueba": "Verificar que existan rutas de capacitación distintas para directivos, técnicos y atención al público.",
+    "riesgo": "Mensajes genéricos que no cubren los riesgos propios de cada cargo."
+  },
+  "15.1": {
+    "prueba": "Comparar el inventario de proveedores con los contratos vigentes y los servicios usados.",
+    "riesgo": "Servicios contratados por fuera del inventario y sin evaluación de seguridad."
+  },
+  "15.2": {
+    "prueba": "Revisar la política de proveedores y su aplicación en una contratación reciente.",
+    "riesgo": "Contratación sin criterios de seguridad ni responsabilidades claras."
+  },
+  "15.3": {
+    "prueba": "Revisar la clasificación de proveedores según acceso a datos y criticidad del servicio.",
+    "riesgo": "Proveedores críticos tratados igual que los de bajo riesgo y sin controles."
+  },
+  "15.4": {
+    "prueba": "Revisar una muestra de contratos y verificar cláusulas de seguridad, notificación y auditoría.",
+    "riesgo": "Incidentes del proveedor sin obligación de reportar ni derecho a revisar."
+  },
+  "15.5": {
+    "prueba": "Solicitar la última evaluación de un proveedor crítico y la evidencia de sus controles.",
+    "riesgo": "Confiar en un tercero sin verificar su seguridad real."
+  },
+  "15.6": {
+    "prueba": "Revisar el monitoreo periódico del proveedor y el registro de incidentes y reuniones.",
+    "riesgo": "Deterioro silencioso del servicio o cambios sin aviso a la entidad."
+  },
+  "15.7": {
+    "prueba": "Revisar el retiro de un proveedor reciente y confirmar devolución y borrado de datos.",
+    "riesgo": "Datos y accesos que quedan activos en manos de un proveedor retirado."
+  },
+  "16.1": {
+    "prueba": "Revisar el proceso de desarrollo seguro y su aplicación en un proyecto reciente.",
+    "riesgo": "Aplicaciones que nacen con fallas y se corrigen tarde y con costo alto."
+  },
+  "16.2": {
+    "prueba": "Verificar el canal para recibir reportes de vulnerabilidades y el tratamiento de un caso.",
+    "riesgo": "Fallas reportadas por terceros que se ignoran o se hacen públicas sin corrección."
+  },
+  "16.3": {
+    "prueba": "Revisar el análisis de causa raíz de una vulnerabilidad reciente y las acciones tomadas.",
+    "riesgo": "Correcciones superficiales que dejan la misma falla en otros módulos."
+  },
+  "16.4": {
+    "prueba": "Revisar el inventario de componentes de terceros y su versión en producción.",
+    "riesgo": "Dependencias desconocidas o viejas con fallas graves."
+  },
+  "16.5": {
+    "prueba": "Verificar la aprobación y actualización de componentes y el análisis de vulnerabilidades.",
+    "riesgo": "Uso de bibliotecas sin soporte o de origen dudoso dentro de la aplicación."
+  },
+  "16.6": {
+    "prueba": "Revisar el sistema de severidad y su uso en la priorización de correcciones.",
+    "riesgo": "Fallas críticas tratadas como menores por falta de criterios."
+  },
+  "16.7": {
+    "prueba": "Comparar la configuración de un servidor de aplicación con la plantilla de endurecimiento.",
+    "riesgo": "Servidores de aplicación con configuraciones débiles y repetidas en todos los ambientes."
+  },
+  "16.8": {
+    "prueba": "Verificar la separación de redes, cuentas y datos entre producción y ambientes de prueba.",
+    "riesgo": "Pruebas que afectan producción o datos reales expuestos en ambientes de desarrollo."
+  },
+  "16.9": {
+    "prueba": "Revisar el plan de capacitación en seguridad para el equipo de desarrollo.",
+    "riesgo": "Código inseguro por desconocimiento de las prácticas básicas."
+  },
+  "16.10": {
+    "prueba": "Revisar el diseño de una aplicación reciente y verificar validación de entradas, permisos y manejo de errores.",
+    "riesgo": "Fallas de diseño que permiten inyección, acceso indebido o fuga de datos."
+  },
+  "16.11": {
+    "prueba": "Verificar que la autenticación, el cifrado y otros componentes de seguridad usen librerías reconocidas.",
+    "riesgo": "Componentes de seguridad propios o sin mantenimiento con fallas ocultas."
+  },
+  "16.12": {
+    "prueba": "Revisar una muestra de cambios y verificar la revisión de seguridad antes de pasar a producción.",
+    "riesgo": "Código inseguro que llega a producción sin revisión."
+  },
+  "16.13": {
+    "prueba": "Solicitar el último informe de pruebas de penetración de la aplicación y el cierre de hallazgos.",
+    "riesgo": "Vulnerabilidades explotables en la aplicación que nadie ha probado."
+  },
+  "16.14": {
+    "prueba": "Revisar el modelado de amenazas de una aplicación crítica y su actualización.",
+    "riesgo": "Amenazas no previstas en el diseño y controles que no las cubren."
+  },
+  "17.1": {
+    "prueba": "Verificar que exista un responsable de incidentes designado y disponible.",
+    "riesgo": "Incidentes sin líder que se atienden tarde y de forma descoordinada."
+  },
+  "17.2": {
+    "prueba": "Revisar la lista de contactos internos y externos y probar su vigencia.",
+    "riesgo": "Pérdida de tiempo en un incidente por contactos desactualizados."
+  },
+  "17.3": {
+    "prueba": "Revisar el proceso de reporte y verificar que todo el personal conozca el canal.",
+    "riesgo": "Incidentes que no se reportan y se descubren cuando el daño ya es mayor."
+  },
+  "17.4": {
+    "prueba": "Revisar el plan de respuesta y verificar su aplicación en el último incidente real o simulado.",
+    "riesgo": "Respuesta improvisada que no contiene el incidente ni protege la evidencia."
+  },
+  "17.5": {
+    "prueba": "Verificar la asignación de roles clave y su conocimiento del plan.",
+    "riesgo": "Funciones duplicadas o vacías durante una crisis."
+  },
+  "17.6": {
+    "prueba": "Revisar los canales de comunicación previstos y probar uno de ellos.",
+    "riesgo": "Falta de comunicación interna y con usuarios durante un incidente."
+  },
+  "17.7": {
+    "prueba": "Solicitar el informe del último ejercicio de respuesta y las acciones de mejora.",
+    "riesgo": "Plan de respuesta que falla la primera vez que se usa en un incidente real."
+  },
+  "17.8": {
+    "prueba": "Revisar la revisión posterior de un incidente y el seguimiento a las lecciones aprendidas.",
+    "riesgo": "Repetición del mismo incidente por no corregir las causas."
+  },
+  "17.9": {
+    "prueba": "Revisar los umbrales definidos y verificar que un evento de prueba genere la escalada esperada.",
+    "riesgo": "Incidentes graves tratados como eventos menores sin escalar."
+  },
+  "18.1": {
+    "prueba": "Revisar el programa de pruebas de penetración y su calendario anual.",
+    "riesgo": "Pruebas aisladas que no cubren los sistemas críticos de la entidad."
+  },
+  "18.2": {
+    "prueba": "Solicitar el último informe externo y verificar alcance, metodología y fecha.",
+    "riesgo": "Servicios publicados a internet sin una mirada externa independiente."
+  },
+  "18.3": {
+    "prueba": "Verificar el cierre de hallazgos del último informe y la nueva prueba de confirmación.",
+    "riesgo": "Hallazgos documentados que quedan abiertos y siguen siendo explotables."
+  },
+  "18.4": {
+    "prueba": "Revisar la validación de los controles corregidos y la evidencia de efectividad.",
+    "riesgo": "Confiar en controles que no se probaron después de un cambio."
+  },
+  "18.5": {
+    "prueba": "Solicitar el último informe interno y verificar que cubra servidores y redes internas.",
+    "riesgo": "Vulnerabilidades internas sin detectar que facilitan el movimiento lateral."
+  }
+}

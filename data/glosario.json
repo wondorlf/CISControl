@@ -1,0 +1,29 @@
+{
+  "meta": { "descripcion": "Glosario en lenguaje simple. Se enlaza desde cualquier término técnico.", "version": "1.0" },
+  "terminos": [
+    { "id": "activo", "termino": "Activo", "definicion": "Cualquier equipo, programa o dato que la organización necesita para trabajar: un computador, un celular, un servidor, una base de datos." },
+    { "id": "control", "termino": "Control", "definicion": "Un tema grande de seguridad. CIS Controls tiene 18, por ejemplo «inventario de activos» o «copias de seguridad»." },
+    { "id": "salvaguarda", "termino": "Salvaguarda", "definicion": "Una acción concreta dentro de un control. Por ejemplo, dentro de «inventario de activos», mantener la lista actualizada." },
+    { "id": "ig", "termino": "Grupo de implementación (IG)", "definicion": "Nivel de exigencia. IG1 es lo mínimo que toda organización debería tener; IG2 suma controles para quien maneja más riesgo; IG3 es el nivel más exigente." },
+    { "id": "evidencia", "termino": "Evidencia", "definicion": "Una prueba de que algo se cumple: una captura, una foto, un documento o un archivo de configuración. Su huella permite comprobar que no cambió." },
+    { "id": "hallazgo", "termino": "Hallazgo", "definicion": "Una brecha encontrada en la auditoría. Se escribe con lo que se encontró, lo que se exigía y qué se recomienda." },
+    { "id": "veredicto", "termino": "Veredicto", "definicion": "El resultado final de la auditoría: cumple, cumple con observaciones o no cumple, siempre con la razón que lo explica." },
+    { "id": "no-aplica", "termino": "No aplica", "definicion": "Cuando una salvaguarda no corresponde a la organización. Exige una justificación escrita y aprobada." },
+    { "id": "linea-base", "termino": "Línea base", "definicion": "La configuración segura que se considera correcta para un tipo de equipo. Sirve para comparar y para crear equipos nuevos iguales." },
+    { "id": "mfa", "termino": "MFA (segundo factor)", "definicion": "Pedir algo más que la contraseña: un código del celular, una llave física o la huella. Si roban la contraseña, no alcanza para entrar." },
+    { "id": "edr", "termino": "EDR", "definicion": "Programa que vigila el comportamiento de los equipos y detecta o bloquea acciones sospechosas, más allá del antivirus tradicional." },
+    { "id": "firewall", "termino": "Firewall", "definicion": "Filtro que decide qué conexiones pueden entrar o salir de un equipo o de una red." },
+    { "id": "vpn", "termino": "VPN", "definicion": "Túnel cifrado para conectarse a la red de la organización desde fuera, como si estuvieras adentro." },
+    { "id": "dns", "termino": "DNS", "definicion": "El directorio que traduce nombres como «entidad.gov.co» a direcciones de internet. Si se filtra, se pueden bloquear dominios maliciosos." },
+    { "id": "dmarc", "termino": "DMARC", "definicion": "Regla que le dice a los servidores de correo qué hacer cuando alguien intenta enviar correos falsificando tu dominio." },
+    { "id": "siem", "termino": "SIEM", "definicion": "Sistema que recibe registros de muchos equipos, los cruza y genera alertas cuando algo parece un ataque." },
+    { "id": "syslog", "termino": "Syslog", "definicion": "Forma estándar de enviar registros de un equipo a otro servidor para guardarlos y analizarlos." },
+    { "id": "parche", "termino": "Parche", "definicion": "Actualización que corrige una falla de seguridad en un programa o sistema." },
+    { "id": "sha256", "termino": "Huella SHA-256", "definicion": "Una cadena que se calcula a partir de un archivo. Si el archivo cambia, la huella cambia: sirve para demostrar que una evidencia no se alteró." },
+    { "id": "segmentacion", "termino": "Segmentación de red", "definicion": "Separar la red en partes para que un problema en una no se propague a las demás. Por ejemplo, separar la red clínica de la administrativa." },
+    { "id": "cuenta-servicio", "termino": "Cuenta de servicio", "definicion": "Cuenta que usa un programa, no una persona. Debe tener permisos mínimos y una contraseña que alguien pueda rotar." },
+    { "id": "remediacion", "termino": "Remediación", "definicion": "La acción que corrige un hallazgo y la evidencia de que quedó corregido." },
+    { "id": "rpo", "termino": "RPO y RTO", "definicion": "RPO: cuánta información puedes perder como máximo. RTO: cuánto tiempo puedes tardar en volver a operar. Definen cómo diseñar las copias." },
+    { "id": "pwa", "termino": "PWA", "definicion": "Aplicación web que se instala en el celular o el computador y funciona sin conexión. Esta app es una PWA." }
+  ]
+}

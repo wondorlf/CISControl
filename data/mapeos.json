@@ -1,0 +1,374 @@
+{
+  "meta": {
+    "version": "1.0",
+    "actualizado": "2026-11-26",
+    "alcance": "control",
+    "aviso": "Correspondencia orientativa, no equivalencia exacta ni certificación. Las referencias son ejemplos representativos: cumplir un control CIS no demuestra por sí solo el cumplimiento de ISO 27001, NIST CSF ni la Ley 1581. Verifica el alcance con tu auditor o abogado.",
+    "marcos": [
+      {
+        "id": "iso27001",
+        "nombre": "ISO/IEC 27001:2022",
+        "detalle": "Controles del Anexo A",
+        "url": "https://www.iso.org/standard/27001"
+      },
+      {
+        "id": "nistcsf",
+        "nombre": "NIST CSF 2.0",
+        "detalle": "Subcategorías del Core",
+        "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+        "id": "ley1581",
+        "nombre": "Ley 1581 de 2012",
+        "detalle": "Colombia · protección de datos personales",
+        "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981"
+      }
+    ]
+  },
+  "controles": {
+    "1": {
+      "iso": [
+        { "ref": "A.5.9", "titulo": "Inventario de información y otros activos" },
+        { "ref": "A.5.12", "titulo": "Clasificación de la información" },
+        { "ref": "A.8.1", "titulo": "Dispositivos de usuario final" }
+      ],
+      "nist": [
+        { "ref": "ID.AM-01", "titulo": "Inventarios de hardware" },
+        { "ref": "ID.AM-02", "titulo": "Inventarios de software, servicios y sistemas" },
+        { "ref": "ID.AM-03", "titulo": "Flujos de red autorizados" },
+        { "ref": "ID.AM-05", "titulo": "Priorización de activos" }
+      ],
+      "ley": [
+        { "ref": "Art. 4 g", "titulo": "Principio de seguridad" },
+        { "ref": "Art. 17 d", "titulo": "Deber de conservar la información con seguridad" },
+        { "ref": "Art. 18 b", "titulo": "Deber del encargado de conservar con seguridad" }
+      ],
+      "nota": "Sin inventario no hay clasificación ni control. Para la Ley 1581, saber dónde viven las bases de datos personales es condición para protegerlas."
+    },
+    "2": {
+      "iso": [
+        { "ref": "A.8.19", "titulo": "Instalación de software en sistemas operativos" },
+        { "ref": "A.8.9", "titulo": "Gestión de la configuración" },
+        { "ref": "A.5.9", "titulo": "Inventario de información y otros activos" }
+      ],
+      "nist": [
+        { "ref": "ID.AM-02", "titulo": "Inventarios de software, servicios y sistemas" },
+        { "ref": "ID.AM-08", "titulo": "Gestión del ciclo de vida de los activos" },
+        { "ref": "PR.PS-05", "titulo": "Se impide el software no autorizado" }
+      ],
+      "ley": [
+        { "ref": "Art. 17 d", "titulo": "Deber de conservar la información con seguridad" },
+        { "ref": "Art. 18 b", "titulo": "Deber del encargado de conservar con seguridad" }
+      ],
+      "nota": "El software no autorizado es una vía habitual de acceso a bases de datos personales y de fuga de información."
+    },
+    "3": {
+      "iso": [
+        { "ref": "A.8.24", "titulo": "Uso de criptografía" },
+        { "ref": "A.8.10", "titulo": "Eliminación de información" },
+        { "ref": "A.8.12", "titulo": "Prevención de fuga de datos" },
+        { "ref": "A.5.34", "titulo": "Privacidad y protección de datos personales" }
+      ],
+      "nist": [
+        { "ref": "PR.DS-01", "titulo": "Protección de datos en reposo" },
+        { "ref": "PR.DS-02", "titulo": "Protección de datos en tránsito" },
+        { "ref": "PR.DS-10", "titulo": "Protección de datos en uso" }
+      ],
+      "ley": [
+        { "ref": "Art. 4 g", "titulo": "Principio de seguridad" },
+        { "ref": "Art. 5", "titulo": "Datos sensibles" },
+        { "ref": "Art. 6", "titulo": "Tratamiento de datos sensibles" },
+        { "ref": "Art. 17 d", "titulo": "Deber de conservar la información con seguridad" },
+        { "ref": "Art. 18 b", "titulo": "Deber del encargado de conservar con seguridad" }
+      ],
+      "nota": "Cifrado, borrado seguro, clasificación y control de fugas son las medidas técnicas que hacen exigible el principio de seguridad de la Ley 1581."
+    },
+    "4": {
+      "iso": [
+        { "ref": "A.8.9", "titulo": "Gestión de la configuración" },
+        { "ref": "A.8.1", "titulo": "Dispositivos de usuario final" },
+        { "ref": "A.8.20", "titulo": "Seguridad de redes" }
+      ],
+      "nist": [
+        { "ref": "PR.PS-01", "titulo": "Prácticas de gestión de configuración" },
+        { "ref": "PR.PS-02", "titulo": "Software mantenido según el riesgo" },
+        { "ref": "PR.IR-01", "titulo": "Redes protegidas del acceso lógico no autorizado" }
+      ],
+      "ley": [
+        { "ref": "Art. 4 g", "titulo": "Principio de seguridad" },
+        { "ref": "Art. 17 d", "titulo": "Deber de conservar la información con seguridad" },
+        { "ref": "Art. 18 b", "titulo": "Deber del encargado de conservar con seguridad" }
+      ],
+      "nota": "Una configuración por defecto suele dejar servicios y datos accesibles. Las líneas base y el endurecimiento reducen esa exposición."
+    },
+    "5": {
+      "iso": [
+        { "ref": "A.5.15", "titulo": "Control de acceso" },
+        { "ref": "A.5.16", "titulo": "Gestión de identidades" },
+        { "ref": "A.5.17", "titulo": "Información de autenticación" },
+        { "ref": "A.5.18", "titulo": "Derechos de acceso" },
+        { "ref": "A.8.2", "titulo": "Derechos de acceso privilegiado" }
+      ],
+      "nist": [
+        { "ref": "PR.AA-01", "titulo": "Identidades y credenciales gestionadas" },
+        { "ref": "PR.AA-03", "titulo": "Autenticación de usuarios y servicios" },
+        { "ref": "PR.AA-05", "titulo": "Permisos con mínimo privilegio y separación de funciones" }
+      ],
+      "ley": [
+        { "ref": "Art. 4 g", "titulo": "Principio de seguridad" },
+        { "ref": "Art. 17 d", "titulo": "Deber de conservar la información con seguridad" },
+        { "ref": "Art. 18 b", "titulo": "Deber del encargado de conservar con seguridad" }
+      ],
+      "nota": "Cuentas nominativas, autenticación fuerte y privilegios mínimos impiden el acceso no autorizado a datos personales."
+    },
+    "6": {
+      "iso": [
+        { "ref": "A.8.3", "titulo": "Restricción de acceso a la información" },
+        { "ref": "A.8.4", "titulo": "Acceso al código fuente" },
+        { "ref": "A.8.18", "titulo": "Uso de programas privilegiados" },
+        { "ref": "A.5.15", "titulo": "Control de acceso" }
+      ],
+      "nist": [
+        { "ref": "PR.AA-01", "titulo": "Identidades y credenciales gestionadas" },
+        { "ref": "PR.AA-05", "titulo": "Permisos con mínimo privilegio y separación de funciones" },
+        { "ref": "PR.DS-01", "titulo": "Protección de datos en reposo" }
+      ],
+      "ley": [
+        { "ref": "Art. 4 h", "titulo": "Principio de confidencialidad" },
+        { "ref": "Art. 17 d", "titulo": "Deber de conservar la información con seguridad" },
+        { "ref": "Art. 18 b", "titulo": "Deber del encargado de conservar con seguridad" }
+      ],
+      "nota": "Separar funciones y limitar el acceso a la información personal reduce la exposición interna y facilita la trazabilidad."
+    },
+    "7": {
+      "iso": [
+        { "ref": "A.8.8", "titulo": "Gestión de vulnerabilidades técnicas" },
+        { "ref": "A.8.32", "titulo": "Gestión de cambios" },
+        { "ref": "A.5.7", "titulo": "Inteligencia de amenazas" }
+      ],
+      "nist": [
+        { "ref": "ID.RA-01", "titulo": "Vulnerabilidades identificadas y registradas" },
+        { "ref": "ID.RA-03", "titulo": "Amenazas internas y externas identificadas" },
+        { "ref": "PR.PS-02", "titulo": "Software mantenido según el riesgo" },
+        { "ref": "ID.RA-08", "titulo": "Gestión de divulgaciones de vulnerabilidades" }
+      ],
+      "ley": [
+        { "ref": "Art. 17 d", "titulo": "Deber de conservar la información con seguridad" },
+        { "ref": "Art. 18 b", "titulo": "Deber del encargado de conservar con seguridad" }
+      ],
+      "nota": "Una vulnerabilidad explotada puede derivar en un incidente con datos personales. El ciclo de escaneo, priorización y parche es la evidencia."
+    },
+    "8": {
+      "iso": [
+        { "ref": "A.8.15", "titulo": "Registro de eventos" },
+        { "ref": "A.8.16", "titulo": "Actividades de monitoreo" },
+        { "ref": "A.8.17", "titulo": "Sincronización de relojes" },
+        { "ref": "A.5.33", "titulo": "Protección de registros" }
+      ],
+      "nist": [
+        { "ref": "PR.PS-04", "titulo": "Registros generados para monitoreo continuo" },
+        { "ref": "DE.CM-09", "titulo": "Monitoreo de hardware, software y datos" },
+        { "ref": "DE.AE-03", "titulo": "Correlación de información de varias fuentes" }
+      ],
+      "ley": [
+        { "ref": "Art. 17 d", "titulo": "Deber de conservar la información con seguridad" },
+        { "ref": "Art. 17 n", "titulo": "Informar a la autoridad sobre violaciones de seguridad" },
+        { "ref": "Art. 18 b", "titulo": "Deber del encargado de conservar con seguridad" }
+      ],
+      "nota": "La trazabilidad permite investigar accesos y demostrar diligencia. Sin logs protegidos y sincronizados, un incidente es difícil de reconstruir."
+    },
+    "9": {
+      "iso": [
+        { "ref": "A.8.23", "titulo": "Filtrado web" },
+        { "ref": "A.8.7", "titulo": "Protección contra malware" },
+        { "ref": "A.5.14", "titulo": "Transferencia de información" }
+      ],
+      "nist": [
+        { "ref": "PR.PS-05", "titulo": "Se impide el software no autorizado" },
+        { "ref": "PR.IR-01", "titulo": "Redes protegidas del acceso lógico no autorizado" },
+        { "ref": "DE.CM-01", "titulo": "Monitoreo de redes y servicios de red" }
+      ],
+      "ley": [
+        { "ref": "Art. 17 d", "titulo": "Deber de conservar la información con seguridad" },
+        { "ref": "Art. 18 b", "titulo": "Deber del encargado de conservar con seguridad" }
+      ],
+      "nota": "El correo y la navegación son vectores frecuentes de phishing y descargas maliciosas que terminan en exfiltración de datos."
+    },
+    "10": {
+      "iso": [
+        { "ref": "A.8.7", "titulo": "Protección contra malware" },
+        { "ref": "A.8.19", "titulo": "Instalación de software en sistemas operativos" },
+        { "ref": "A.8.16", "titulo": "Actividades de monitoreo" }
+      ],
+      "nist": [
+        { "ref": "PR.PS-05", "titulo": "Se impide el software no autorizado" },
+        { "ref": "PR.PS-02", "titulo": "Software mantenido según el riesgo" },
+        { "ref": "DE.CM-09", "titulo": "Monitoreo de hardware, software y datos" }
+      ],
+      "ley": [
+        { "ref": "Art. 4 g", "titulo": "Principio de seguridad" },
+        { "ref": "Art. 17 d", "titulo": "Deber de conservar la información con seguridad" },
+        { "ref": "Art. 18 b", "titulo": "Deber del encargado de conservar con seguridad" }
+      ],
+      "nota": "El ransomware suele cifrar bases de datos personales. La defensa combina prevención, detección y capacidad de recuperación."
+    },
+    "11": {
+      "iso": [
+        { "ref": "A.8.13", "titulo": "Copias de seguridad de la información" },
+        { "ref": "A.8.14", "titulo": "Redundancia de instalaciones de procesamiento" },
+        { "ref": "A.5.29", "titulo": "Continuidad de la seguridad de la información" },
+        { "ref": "A.5.30", "titulo": "Preparación de las TIC para la continuidad" }
+      ],
+      "nist": [
+        { "ref": "PR.DS-11", "titulo": "Copias de seguridad creadas, protegidas y probadas" },
+        { "ref": "RC.RP-01", "titulo": "Ejecución del plan de recuperación" },
+        { "ref": "RC.RP-03", "titulo": "Verificación de integridad de las copias" },
+        { "ref": "PR.IR-03", "titulo": "Mecanismos de resiliencia" }
+      ],
+      "ley": [
+        { "ref": "Art. 4 g", "titulo": "Principio de seguridad (evitar la pérdida)" },
+        { "ref": "Art. 17 d", "titulo": "Deber de conservar la información con seguridad" },
+        { "ref": "Art. 18 b", "titulo": "Deber del encargado de conservar con seguridad" }
+      ],
+      "nota": "Sin restauración probada no se puede prometer disponibilidad ni integridad. La Ley 1581 incluye la pérdida entre los riesgos que deben evitarse."
+    },
+    "12": {
+      "iso": [
+        { "ref": "A.8.20", "titulo": "Seguridad de redes" },
+        { "ref": "A.8.21", "titulo": "Seguridad de servicios de red" },
+        { "ref": "A.8.22", "titulo": "Segregación de redes" },
+        { "ref": "A.7.12", "titulo": "Seguridad del cableado" }
+      ],
+      "nist": [
+        { "ref": "PR.IR-01", "titulo": "Redes protegidas del acceso lógico no autorizado" },
+        { "ref": "ID.AM-03", "titulo": "Flujos de red autorizados" },
+        { "ref": "PR.PS-01", "titulo": "Prácticas de gestión de configuración" },
+        { "ref": "PR.IR-03", "titulo": "Mecanismos de resiliencia" }
+      ],
+      "ley": [
+        { "ref": "Art. 4 g", "titulo": "Principio de seguridad" },
+        { "ref": "Art. 17 d", "titulo": "Deber de conservar la información con seguridad" },
+        { "ref": "Art. 18 b", "titulo": "Deber del encargado de conservar con seguridad" }
+      ],
+      "nota": "La segmentación y el control de servicios de red limitan el movimiento lateral hacia servidores con datos personales."
+    },
+    "13": {
+      "iso": [
+        { "ref": "A.8.16", "titulo": "Actividades de monitoreo" },
+        { "ref": "A.8.15", "titulo": "Registro de eventos" },
+        { "ref": "A.8.21", "titulo": "Seguridad de servicios de red" },
+        { "ref": "A.5.7", "titulo": "Inteligencia de amenazas" }
+      ],
+      "nist": [
+        { "ref": "DE.CM-01", "titulo": "Monitoreo de redes y servicios de red" },
+        { "ref": "DE.CM-09", "titulo": "Monitoreo de hardware, software y datos" },
+        { "ref": "DE.AE-02", "titulo": "Análisis de eventos potencialmente adversos" },
+        { "ref": "DE.AE-03", "titulo": "Correlación de información de varias fuentes" }
+      ],
+      "ley": [
+        { "ref": "Art. 17 d", "titulo": "Deber de conservar la información con seguridad" },
+        { "ref": "Art. 17 n", "titulo": "Informar a la autoridad sobre violaciones de seguridad" },
+        { "ref": "Art. 18 b", "titulo": "Deber del encargado de conservar con seguridad" }
+      ],
+      "nota": "Detectar a tiempo reduce el impacto y habilita la notificación oportuna cuando hay riesgo para los titulares."
+    },
+    "14": {
+      "iso": [
+        { "ref": "A.6.3", "titulo": "Concientización, educación y formación" },
+        { "ref": "A.6.8", "titulo": "Reporte de eventos de seguridad" },
+        { "ref": "A.5.2", "titulo": "Funciones y responsabilidades de seguridad" }
+      ],
+      "nist": [
+        { "ref": "PR.AT-01", "titulo": "Concientización y entrenamiento general" },
+        { "ref": "PR.AT-02", "titulo": "Entrenamiento para roles especializados" },
+        { "ref": "GV.RR-04", "titulo": "Ciberseguridad incluida en prácticas de talento humano" }
+      ],
+      "ley": [
+        { "ref": "Art. 4 h", "titulo": "Principio de confidencialidad" },
+        { "ref": "Art. 17 d", "titulo": "Deber de conservar la información con seguridad" },
+        { "ref": "Art. 18 f", "titulo": "Manual interno de políticas y procedimientos" }
+      ],
+      "nota": "La mayoría de incidentes con datos personales empieza con una persona. Capacitar y habilitar el reporte temprano es un control medible."
+    },
+    "15": {
+      "iso": [
+        { "ref": "A.5.19", "titulo": "Seguridad de la información en relaciones con proveedores" },
+        { "ref": "A.5.20", "titulo": "Requisitos de seguridad en acuerdos con proveedores" },
+        { "ref": "A.5.21", "titulo": "Seguridad en la cadena de suministro TIC" },
+        { "ref": "A.5.22", "titulo": "Seguimiento y revisión de servicios de proveedores" },
+        { "ref": "A.5.23", "titulo": "Seguridad de servicios en la nube" }
+      ],
+      "nist": [
+        { "ref": "GV.SC-01", "titulo": "Programa de gestión de riesgo de cadena de suministro" },
+        { "ref": "GV.SC-05", "titulo": "Requisitos de seguridad en contratos" },
+        { "ref": "GV.SC-07", "titulo": "Riesgo de proveedores monitoreado" },
+        { "ref": "ID.AM-04", "titulo": "Inventario de servicios de proveedores" }
+      ],
+      "ley": [
+        { "ref": "Art. 18 f", "titulo": "Manual interno del encargado" },
+        { "ref": "Art. 18 b", "titulo": "Deber del encargado de conservar con seguridad" },
+        { "ref": "Art. 26", "titulo": "Transferencia de datos a terceros países" }
+      ],
+      "nota": "Los encargados del tratamiento suelen ser proveedores. La Ley 1581 exige deberes contractuales y control; si hay transferencia internacional, aplica el artículo 26."
+    },
+    "16": {
+      "iso": [
+        { "ref": "A.8.25", "titulo": "Ciclo de vida de desarrollo seguro" },
+        { "ref": "A.8.26", "titulo": "Requisitos de seguridad de aplicaciones" },
+        { "ref": "A.8.28", "titulo": "Codificación segura" },
+        { "ref": "A.8.31", "titulo": "Separación de entornos de desarrollo, prueba y producción" }
+      ],
+      "nist": [
+        { "ref": "PR.PS-06", "titulo": "Prácticas de desarrollo seguro integradas" },
+        { "ref": "PR.PS-01", "titulo": "Prácticas de gestión de configuración" },
+        { "ref": "ID.RA-01", "titulo": "Vulnerabilidades identificadas y registradas" }
+      ],
+      "ley": [
+        { "ref": "Art. 4 g", "titulo": "Principio de seguridad" },
+        { "ref": "Art. 17 d", "titulo": "Deber de conservar la información con seguridad" },
+        { "ref": "Art. 18 b", "titulo": "Deber del encargado de conservar con seguridad" }
+      ],
+      "nota": "Si la entidad desarrolla software que trata datos personales, la seguridad debe estar en el diseño y no solo en producción."
+    },
+    "17": {
+      "iso": [
+        { "ref": "A.5.24", "titulo": "Planificación y preparación de la gestión de incidentes" },
+        { "ref": "A.5.25", "titulo": "Evaluación de eventos de seguridad" },
+        { "ref": "A.5.26", "titulo": "Respuesta a incidentes de seguridad" },
+        { "ref": "A.5.27", "titulo": "Aprendizaje de los incidentes" },
+        { "ref": "A.5.28", "titulo": "Recolección de evidencia" }
+      ],
+      "nist": [
+        { "ref": "RS.MA-01", "titulo": "Ejecución del plan de respuesta" },
+        { "ref": "RS.AN-03", "titulo": "Análisis de lo ocurrido y causa raíz" },
+        { "ref": "RS.CO-02", "titulo": "Notificación a partes interesadas" },
+        { "ref": "RS.MI-01", "titulo": "Contención del incidente" }
+      ],
+      "ley": [
+        { "ref": "Art. 17 n", "titulo": "Informar a la autoridad sobre violaciones de seguridad" },
+        { "ref": "Art. 17 d", "titulo": "Deber de conservar la información con seguridad" },
+        { "ref": "Art. 18 b", "titulo": "Deber del encargado de conservar con seguridad" }
+      ],
+      "nota": "Un plan probado permite contener, documentar y notificar. La Ley 1581 pide informar a la autoridad cuando hay violaciones de seguridad con riesgo."
+    },
+    "18": {
+      "iso": [
+        { "ref": "A.8.8", "titulo": "Gestión de vulnerabilidades técnicas" },
+        { "ref": "A.8.29", "titulo": "Pruebas de seguridad en desarrollo y aceptación" },
+        { "ref": "A.5.35", "titulo": "Revisión independiente de la seguridad" },
+        { "ref": "A.8.34", "titulo": "Protección de sistemas durante auditorías" }
+      ],
+      "nist": [
+        { "ref": "ID.RA-01", "titulo": "Vulnerabilidades identificadas y registradas" },
+        { "ref": "ID.RA-04", "titulo": "Impactos y probabilidades identificados" },
+        { "ref": "ID.RA-08", "titulo": "Gestión de divulgaciones de vulnerabilidades" }
+      ],
+      "ley": [
+        { "ref": "Art. 4 g", "titulo": "Principio de seguridad" },
+        { "ref": "Art. 17 d", "titulo": "Deber de conservar la información con seguridad" },
+        { "ref": "Art. 18 b", "titulo": "Deber del encargado de conservar con seguridad" }
+      ],
+      "nota": "Las pruebas de penetración verifican que los controles técnicos funcionan. Deben tener alcance, autorización y registro de hallazgos."
+    }
+  }
+}

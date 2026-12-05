@@ -1,0 +1,230 @@
+{
+  "meta": {
+    "descripcion": "Perfiles de entidad intercambiables. Ningún texto de la aplicación supone un sector: lo específico vive aquí.",
+    "version": "1.0",
+    "regla": "Un perfil nunca oculta salvaguardas; cambia prioridades, ejemplos, evidencias típicas y justificaciones sugeridas."
+  },
+  "perfiles": [
+    {
+      "id": "publico-territorial",
+      "nombre": "Alcaldía o gobernación",
+      "naturaleza": "publica",
+      "descripcion": "Entidad territorial con secretarías, sedes dispersas, contratistas y atención al ciudadano.",
+      "contexto": "tu entidad territorial",
+      "igSugerido": 2,
+      "enfoque": "Empieza por inventario, control de acceso y respaldo: son los hallazgos que más se repiten en entidades territoriales.",
+      "prioridad": { "1": 5, "2": 4, "3": 5, "4": 5, "5": 5, "6": 5, "7": 4, "8": 4, "9": 4, "10": 4, "11": 5, "12": 4, "13": 3, "14": 4, "15": 4, "16": 2, "17": 4, "18": 2 },
+      "ejemplos": {
+        "1.1": "Incluye los equipos de cada secretaría y sede, los de contratistas que se conectan a la red y los de las cámaras de vigilancia.",
+        "3.6": "Cifra los portátiles de los funcionarios que llevan bases de datos de ciudadanos fuera de la sede.",
+        "4.2": "Documenta una plantilla de configuración para el router de cada sede y para el firewall del centro de datos.",
+        "6.3": "El portal de trámites y el correo institucional deben exigir segundo factor a todo funcionario.",
+        "8.2": "Centraliza los registros del firewall, del correo y del sistema de trámites con atención al ciudadano.",
+        "11.2": "Respalda las bases de trámites y de contratación, con una copia fuera de la sede principal.",
+        "14.2": "Usa correos simulados con trámites falsos, que es el anzuelo más frecuente contra entidades públicas.",
+        "15.1": "Incluye contratistas de vigilancia, aseo, soporte y proveedores de software que acceden a la red."
+      },
+      "noAplica": [
+        { "id": "16.13", "justificacion": "La entidad no desarrolla software propio; solo contrata soluciones a terceros." }
+      ],
+      "riesgos": [
+        "Cambio de administración con cuentas, claves e inventarios sin empalme",
+        "Contratistas con acceso permanente a la red",
+        "Sedes sin personal de TI en sitio",
+        "Datos de ciudadanos en equipos personales"
+      ],
+      "normativa": [
+        "Ley 1581 de 2012 (protección de datos personales)",
+        "Lineamientos de seguridad y privacidad de la información del MinTIC",
+        "Ley 1712 de 2014 (transparencia)"
+      ]
+    },
+    {
+      "id": "publico-otras",
+      "nombre": "Otra entidad pública",
+      "naturaleza": "publica",
+      "descripcion": "Entes de control, empresas de servicios públicos oficiales y entidades nacionales.",
+      "contexto": "tu entidad pública",
+      "igSugerido": 2,
+      "enfoque": "Prioriza trazabilidad, gestión de proveedores y continuidad, porque el servicio público no puede detenerse.",
+      "prioridad": { "1": 5, "2": 4, "3": 5, "4": 5, "5": 5, "6": 5, "7": 4, "8": 5, "9": 4, "10": 4, "11": 5, "12": 4, "13": 4, "14": 4, "15": 4, "16": 3, "17": 5, "18": 3 },
+      "ejemplos": {
+        "1.1": "Incluye los equipos de las sedes regionales y los que administran sistemas de información misional.",
+        "8.2": "Envía a un repositorio central los registros de los sistemas misionales y del firewall perimetral.",
+        "11.2": "Respalda las bases misionales y prueba la restauración al menos una vez al año.",
+        "17.1": "Designa un comité de incidentes con acta y suplentes, porque la continuidad es parte del servicio público."
+      },
+      "noAplica": [],
+      "riesgos": ["Dependencia de un proveedor único", "Sistemas heredados sin soporte", "Datos de ciudadanos en tránsito"],
+      "normativa": ["Ley 1581 de 2012", "Lineamientos MinTIC", "Norma sectorial aplicable"]
+    },
+    {
+      "id": "salud",
+      "nombre": "Salud (hospital, IPS, clínica)",
+      "naturaleza": "mixta",
+      "descripcion": "Prestadores con historia clínica electrónica, equipos biomédicos y atención continua.",
+      "contexto": "tu institución de salud",
+      "igSugerido": 2,
+      "enfoque": "Prioriza historia clínica, equipos biomédicos y continuidad asistencial: un incidente aquí es un riesgo para pacientes.",
+      "prioridad": { "1": 5, "2": 4, "3": 5, "4": 5, "5": 5, "6": 5, "7": 5, "8": 5, "9": 4, "10": 5, "11": 5, "12": 5, "13": 4, "14": 4, "15": 4, "16": 3, "17": 5, "18": 3 },
+      "ejemplos": {
+        "1.1": "Incluye equipos biomédicos conectados, su segmento de red y el responsable clínico de cada uno.",
+        "3.3": "Separa el acceso a la historia clínica por rol asistencial y limita la consulta a los pacientes asignados.",
+        "3.6": "Cifra los portátiles de las rondas médicas y los equipos que salen a domicilio.",
+        "11.2": "Incluye la base de la historia clínica y prueba la restauración sin afectar la atención.",
+        "12.2": "Segmenta la red clínica de la administrativa, del wifi de pacientes y de los equipos biomédicos.",
+        "14.4": "Enseña a no compartir imágenes o resultados clínicos por mensajería personal."
+      },
+      "noAplica": [],
+      "riesgos": [
+        "Equipos biomédicos con software del fabricante sin parches",
+        "Continuidad asistencial frente a un incidente",
+        "Datos sensibles de salud en correo o mensajería"
+      ],
+      "normativa": [
+        "Ley 1581 de 2012 (datos sensibles de salud)",
+        "Resolución 1995 de 1999 y normas de historia clínica",
+        "Habilitación de servicios de salud"
+      ]
+    },
+    {
+      "id": "educacion",
+      "nombre": "Institución educativa",
+      "naturaleza": "mixta",
+      "descripcion": "Colegios y universidades con aulas, laboratorios, redes abiertas y datos de menores.",
+      "contexto": "tu institución educativa",
+      "igSugerido": 2,
+      "enfoque": "Protege primero las cuentas de menores, las redes abiertas de aulas y laboratorios y los equipos compartidos.",
+      "prioridad": { "1": 4, "2": 4, "3": 5, "4": 4, "5": 4, "6": 4, "7": 4, "8": 3, "9": 4, "10": 4, "11": 4, "12": 4, "13": 3, "14": 5, "15": 3, "16": 3, "17": 3, "18": 2 },
+      "ejemplos": {
+        "1.1": "Incluye aulas, laboratorios y equipos personales que se conectan a la red institucional.",
+        "4.1": "Usa una imagen de aula que se restaura al reiniciar, para que cada grupo encuentre el equipo igual.",
+        "5.3": "Deshabilita las cuentas de estudiantes que egresaron y de docentes de cátedra sin contrato vigente.",
+        "11.2": "Respalda notas, matrículas y archivos administrativos, no los equipos de los estudiantes.",
+        "14.2": "Capacita a docentes y administrativos, que reciben correos con supuestas actas o notas."
+      },
+      "noAplica": [
+        { "id": "3.6", "justificacion": "Los equipos de laboratorio son de uso compartido y no almacenan datos personales; el cifrado se aplica solo a portátiles administrativos." }
+      ],
+      "riesgos": ["Datos de menores de edad", "Redes abiertas de estudiantes", "Equipos compartidos sin cuentas nominales", "Rotación de docentes"],
+      "normativa": ["Ley 1581 de 2012 (datos de menores)", "Ley 1098 de 2006 (infancia y adolescencia)"]
+    },
+    {
+      "id": "comercio",
+      "nombre": "Comercio y retail",
+      "naturaleza": "privada",
+      "descripcion": "Tiendas, sucursales y puntos de venta con pagos y datos de clientes.",
+      "contexto": "tu operación comercial",
+      "igSugerido": 1,
+      "enfoque": "Enfoca el esfuerzo en puntos de venta, pagos y datos de clientes; el resto puede esperar sin drama.",
+      "prioridad": { "1": 5, "2": 4, "3": 5, "4": 5, "5": 4, "6": 5, "7": 4, "8": 4, "9": 4, "10": 4, "11": 4, "12": 4, "13": 3, "14": 3, "15": 4, "16": 2, "17": 3, "18": 2 },
+      "ejemplos": {
+        "1.1": "Incluye cada punto de venta, terminal de pago y equipo de sucursal con su responsable.",
+        "4.6": "Administra los puntos de venta con una consola central y cuentas nominales, no con la cuenta compartida de la tienda.",
+        "6.3": "El portal de e-commerce y el correo de pedidos deben exigir segundo factor al personal.",
+        "10.1": "Protege los terminales de punto de venta y bloquea dispositivos USB no autorizados.",
+        "11.2": "Respalda inventario, facturación y contabilidad, con copia fuera de la oficina."
+      },
+      "noAplica": [],
+      "riesgos": ["Terminales de pago en red plana", "Rotación alta de personal de tienda", "Datos de tarjetas", "Sucursales sin TI"],
+      "normativa": ["Ley 1581 de 2012", "Requisitos de la franquicia o pasarela de pagos"]
+    },
+    {
+      "id": "industria",
+      "nombre": "Manufactura e industria",
+      "naturaleza": "privada",
+      "descripcion": "Plantas con redes OT, sensores, PLC y ventanas de mantenimiento limitadas.",
+      "contexto": "tu planta",
+      "igSugerido": 2,
+      "enfoque": "Separa la red OT de la administrativa y protege los equipos que no pueden recibir parches.",
+      "prioridad": { "1": 5, "2": 4, "3": 4, "4": 5, "5": 4, "6": 4, "7": 4, "8": 4, "9": 3, "10": 4, "11": 5, "12": 5, "13": 5, "14": 3, "15": 3, "16": 2, "17": 4, "18": 2 },
+      "ejemplos": {
+        "1.1": "Incluye PLC, HMI, sensores y equipos de planta, separados de los equipos administrativos.",
+        "4.2": "Documenta la configuración base de switches industriales y del firewall que separa IT de OT.",
+        "12.2": "Segmenta la red de planta de la administrativa y controla el tráfico entre ambas.",
+        "11.2": "Respalda configuraciones de PLC y servidores de supervisión, no solo los equipos de oficina."
+      },
+      "noAplica": [],
+      "riesgos": ["Parches en ventanas de producción", "Protocolos industriales sin autenticación", "Proveedores con acceso remoto a la planta"],
+      "normativa": ["Ley 1581 de 2012", "Requisitos contractuales de clientes industriales"]
+    },
+    {
+      "id": "finanzas",
+      "nombre": "Finanzas y seguros",
+      "naturaleza": "privada",
+      "descripcion": "Entidades vigiladas con requisitos de trazabilidad, cifrado y terceros.",
+      "contexto": "tu entidad financiera",
+      "igSugerido": 3,
+      "enfoque": "Apunta a IG3: vigilancia, cifrado y control de terceros son exigibles para una entidad vigilada.",
+      "prioridad": { "1": 5, "2": 5, "3": 5, "4": 5, "5": 5, "6": 5, "7": 5, "8": 5, "9": 4, "10": 4, "11": 5, "12": 4, "13": 5, "14": 4, "15": 5, "16": 3, "17": 5, "18": 3 },
+      "ejemplos": {
+        "3.11": "Cifra las bases de datos de clientes en reposo y separa las llaves del servidor de base de datos.",
+        "6.3": "Exige segundo factor en la banca en línea y en todos los portales de clientes.",
+        "8.10": "Conserva registros de transacciones durante el plazo regulatorio y protégelos contra borrado.",
+        "15.4": "Incluye cláusulas de seguridad, notificación de incidentes y auditoría en contratos de terceros."
+      },
+      "noAplica": [],
+      "riesgos": ["Fraude interno", "Terceros con acceso a datos de clientes", "Requisitos regulatorios de conservación"],
+      "normativa": ["Ley 1581 de 2012", "Circulares de la Superintendencia Financiera", "SARLAFT"]
+    },
+    {
+      "id": "tecnologia",
+      "nombre": "Tecnología y software",
+      "naturaleza": "privada",
+      "descripcion": "Empresas que construyen software, con CI/CD, secretos y ambientes en nube.",
+      "contexto": "tu empresa de tecnología",
+      "igSugerido": 2,
+      "enfoque": "Prioriza secretos, CI/CD, dependencias y accesos a la nube antes que el escritorio del empleado.",
+      "prioridad": { "1": 4, "2": 4, "3": 4, "4": 4, "5": 5, "6": 5, "7": 5, "8": 5, "9": 3, "10": 3, "11": 4, "12": 3, "13": 4, "14": 4, "15": 4, "16": 5, "17": 4, "18": 4 },
+      "ejemplos": {
+        "2.1": "Inventaria dependencias del repositorio y del entorno de desarrollo, no solo los programas del portátil.",
+        "5.5": "Inventaria las cuentas de servicio de CI/CD y rota sus credenciales.",
+        "8.2": "Envía a un repositorio central los registros de la nube y del pipeline de despliegue.",
+        "16.4": "Genera un SBOM en cada compilación y revisa componentes con vulnerabilidades conocidas."
+      },
+      "noAplica": [],
+      "riesgos": ["Secretos en repositorios", "Dependencias sin mantenimiento", "Acceso de producción a todo el equipo"],
+      "normativa": ["Ley 1581 de 2012", "Contratos con clientes (SOC 2, ISO 27001)"]
+    },
+    {
+      "id": "isp",
+      "nombre": "ISP y telecomunicaciones",
+      "naturaleza": "privada",
+      "descripcion": "Proveedores con equipos de borde, clientes y monitoreo de red.",
+      "contexto": "tu operación de red",
+      "igSugerido": 2,
+      "enfoque": "Asegura el borde, el monitoreo y el acceso de clientes; el resto se apoya en esa base.",
+      "prioridad": { "1": 5, "2": 4, "3": 4, "4": 5, "5": 5, "6": 5, "7": 5, "8": 5, "9": 4, "10": 3, "11": 4, "12": 5, "13": 5, "14": 3, "15": 4, "16": 2, "17": 5, "18": 3 },
+      "ejemplos": {
+        "1.1": "Incluye equipos de borde, de agregación y de cliente que administras, con su ubicación física.",
+        "4.2": "Aplica una plantilla de configuración a routers de borde y de agregación, y versiona los cambios.",
+        "6.5": "Exige segundo factor y acceso desde una red de administración para las consolas de red.",
+        "8.2": "Envía los registros de los equipos de borde a un servidor central fuera de la red de gestión."
+      },
+      "noAplica": [],
+      "riesgos": ["Equipos de borde expuestos", "Credenciales compartidas entre técnicos", "Cortes que afectan a clientes"],
+      "normativa": ["Ley 1581 de 2012", "Regulación de telecomunicaciones", "Contratos con clientes"]
+    },
+    {
+      "id": "ong-pyme",
+      "nombre": "ONG o pyme genérica",
+      "naturaleza": "privada",
+      "descripcion": "Organización pequeña, con poco personal de TI y recursos limitados.",
+      "contexto": "tu organización",
+      "igSugerido": 1,
+      "enfoque": "Haz solo lo que puedas sostener: inventario, cuentas, respaldo y actualizaciones primero.",
+      "prioridad": { "1": 5, "2": 4, "3": 4, "4": 4, "5": 5, "6": 5, "7": 4, "8": 3, "9": 4, "10": 4, "11": 5, "12": 3, "13": 2, "14": 4, "15": 3, "16": 2, "17": 3, "18": 1 },
+      "ejemplos": {
+        "1.1": "Empieza con una hoja de cálculo compartida y una revisión mensual; no necesitas una herramienta costosa.",
+        "5.2": "Usa un gestor de contraseñas gratuito para el equipo y exige frases largas.",
+        "11.2": "Configura la copia automática del proveedor de correo y una copia semanal en un disco externo.",
+        "14.6": "Define un solo correo y un celular para reportar incidentes y avísalo a todo el equipo."
+      },
+      "noAplica": [
+        { "id": "18.2", "justificacion": "La organización no tiene servicios expuestos a internet que justifiquen una prueba de penetración externa contratada." }
+      ],
+      "riesgos": ["Una sola persona concentra todo el conocimiento", "Presupuesto limitado", "Sin personal dedicado de seguridad"],
+      "normativa": ["Ley 1581 de 2012 (si trata datos personales)"]
+    }
+  ]
+}

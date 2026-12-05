@@ -1,0 +1,934 @@
+{
+  "_provenance": {
+    "description": "Identificadores, nivel minimo IG y tipo de activo de las salvaguardas de CIS Controls v8.1. No contiene texto descriptivo de CIS.",
+    "source": "https://github.com/Faux16/crml (examples/control_catalogs/cisv8-control-catalog.yaml)",
+    "authority": "https://www.cisecurity.org/controls/cis-controls-list",
+    "extracted": "2026-11-24",
+    "note": "Los titulos en ingles son identificadores cortos. El texto en espanol de la app es redaccion propia."
+  },
+  "counts": {
+    "ig1": 56,
+    "ig2": 130,
+    "ig3": 153
+  },
+  "safeguards": [
+    {
+      "id": "1.1",
+      "title": "Establish and Maintain Detailed Enterprise Asset Inventory",
+      "ig": 1,
+      "asset": "devices"
+    },
+    {
+      "id": "1.2",
+      "title": "Address Unauthorized Assets",
+      "ig": 1,
+      "asset": "devices"
+    },
+    {
+      "id": "1.3",
+      "title": "Utilize an Active Discovery Tool",
+      "ig": 2,
+      "asset": "devices"
+    },
+    {
+      "id": "1.4",
+      "title": "Use Dynamic Host Configuration Protocol (DHCP) Logging to Update Enterprise Asset Inventory",
+      "ig": 2,
+      "asset": "devices"
+    },
+    {
+      "id": "1.5",
+      "title": "Use a Passive Asset Discovery Tool",
+      "ig": 3,
+      "asset": "devices"
+    },
+    {
+      "id": "2.1",
+      "title": "Establish and Maintain a Software Inventory",
+      "ig": 1,
+      "asset": "applications"
+    },
+    {
+      "id": "2.2",
+      "title": "Ensure Authorized Software is Currently Supported",
+      "ig": 1,
+      "asset": "applications"
+    },
+    {
+      "id": "2.3",
+      "title": "Address Unauthorized Software",
+      "ig": 1,
+      "asset": "applications"
+    },
+    {
+      "id": "2.4",
+      "title": "Utilize Automated Software Inventory Tools",
+      "ig": 2,
+      "asset": "applications"
+    },
+    {
+      "id": "2.5",
+      "title": "Allowlist Authorized Software",
+      "ig": 2,
+      "asset": "applications"
+    },
+    {
+      "id": "2.6",
+      "title": "Allowlist Authorized Libraries",
+      "ig": 2,
+      "asset": "applications"
+    },
+    {
+      "id": "2.7",
+      "title": "Allowlist Authorized Scripts",
+      "ig": 3,
+      "asset": "applications"
+    },
+    {
+      "id": "3.1",
+      "title": "Establish and Maintain a Data Management Process",
+      "ig": 1,
+      "asset": "data"
+    },
+    {
+      "id": "3.2",
+      "title": "Establish and Maintain a Data Inventory",
+      "ig": 1,
+      "asset": "data"
+    },
+    {
+      "id": "3.3",
+      "title": "Configure Data Access Control Lists",
+      "ig": 1,
+      "asset": "data"
+    },
+    {
+      "id": "3.4",
+      "title": "Enforce Data Retention",
+      "ig": 1,
+      "asset": "data"
+    },
+    {
+      "id": "3.5",
+      "title": "Securely Dispose of Data",
+      "ig": 1,
+      "asset": "data"
+    },
+    {
+      "id": "3.6",
+      "title": "Encrypt Data on End-User Devices",
+      "ig": 1,
+      "asset": "devices"
+    },
+    {
+      "id": "3.7",
+      "title": "Establish and Maintain a Data Classification Scheme",
+      "ig": 2,
+      "asset": "data"
+    },
+    {
+      "id": "3.8",
+      "title": "Document Data Flows",
+      "ig": 2,
+      "asset": "data"
+    },
+    {
+      "id": "3.9",
+      "title": "Encrypt Data on Removable Media",
+      "ig": 2,
+      "asset": "data"
+    },
+    {
+      "id": "3.10",
+      "title": "Encrypt Sensitive Data in Transit",
+      "ig": 2,
+      "asset": "data"
+    },
+    {
+      "id": "3.11",
+      "title": "Encrypt Sensitive Data at Rest",
+      "ig": 2,
+      "asset": "data"
+    },
+    {
+      "id": "3.12",
+      "title": "Segment Data Processing and Storage Based on Sensitivity",
+      "ig": 2,
+      "asset": "network"
+    },
+    {
+      "id": "3.13",
+      "title": "Deploy a Data Loss Prevention Solution",
+      "ig": 3,
+      "asset": "data"
+    },
+    {
+      "id": "3.14",
+      "title": "Log Sensitive Data Access",
+      "ig": 3,
+      "asset": "data"
+    },
+    {
+      "id": "4.1",
+      "title": "Establish and Maintain a Secure Configuration Process",
+      "ig": 1,
+      "asset": "applications"
+    },
+    {
+      "id": "4.2",
+      "title": "Establish and Maintain a Secure Configuration Process for Network Infrastructure",
+      "ig": 1,
+      "asset": "network"
+    },
+    {
+      "id": "4.3",
+      "title": "Configure Automatic Session Locking on Enterprise Assets",
+      "ig": 1,
+      "asset": "users"
+    },
+    {
+      "id": "4.4",
+      "title": "Implement and Manage a Firewall on Servers",
+      "ig": 1,
+      "asset": "devices"
+    },
+    {
+      "id": "4.5",
+      "title": "Implement and Manage a Firewall on End-User Devices",
+      "ig": 1,
+      "asset": "devices"
+    },
+    {
+      "id": "4.6",
+      "title": "Securely Manage Enterprise Assets and Software",
+      "ig": 1,
+      "asset": "network"
+    },
+    {
+      "id": "4.7",
+      "title": "Manage Default Accounts on Enterprise Assets and Software",
+      "ig": 1,
+      "asset": "users"
+    },
+    {
+      "id": "4.8",
+      "title": "Uninstall or Disable Unnecessary Services on Enterprise Assets and Software",
+      "ig": 2,
+      "asset": "devices"
+    },
+    {
+      "id": "4.9",
+      "title": "Configure Trusted DNS Servers on Enterprise Assets",
+      "ig": 2,
+      "asset": "devices"
+    },
+    {
+      "id": "4.10",
+      "title": "Enforce Automatic Device Lockout on Portable End-User Devices",
+      "ig": 2,
+      "asset": "devices"
+    },
+    {
+      "id": "4.11",
+      "title": "Enforce Remote Wipe Capability on Portable End-User Devices",
+      "ig": 2,
+      "asset": "devices"
+    },
+    {
+      "id": "4.12",
+      "title": "Separate Enterprise Workspaces on Mobile End-User Devices",
+      "ig": 3,
+      "asset": "devices"
+    },
+    {
+      "id": "5.1",
+      "title": "Establish and Maintain an Inventory of Accounts",
+      "ig": 1,
+      "asset": "users"
+    },
+    {
+      "id": "5.2",
+      "title": "Use Unique Passwords",
+      "ig": 1,
+      "asset": "users"
+    },
+    {
+      "id": "5.3",
+      "title": "Disable Dormant Accounts",
+      "ig": 1,
+      "asset": "users"
+    },
+    {
+      "id": "5.4",
+      "title": "Restrict Administrator Privileges to Dedicated Administrator Accounts",
+      "ig": 1,
+      "asset": "users"
+    },
+    {
+      "id": "5.5",
+      "title": "Establish and Maintain an Inventory of Service Accounts",
+      "ig": 2,
+      "asset": "users"
+    },
+    {
+      "id": "5.6",
+      "title": "Centralize Account Management",
+      "ig": 2,
+      "asset": "users"
+    },
+    {
+      "id": "6.1",
+      "title": "Establish an Access Granting Process",
+      "ig": 1,
+      "asset": "users"
+    },
+    {
+      "id": "6.2",
+      "title": "Establish an Access Revoking Process",
+      "ig": 1,
+      "asset": "users"
+    },
+    {
+      "id": "6.3",
+      "title": "Require MFA for Externally-Exposed Applications",
+      "ig": 1,
+      "asset": "users"
+    },
+    {
+      "id": "6.4",
+      "title": "Require MFA for Remote Network Access",
+      "ig": 1,
+      "asset": "users"
+    },
+    {
+      "id": "6.5",
+      "title": "Require MFA for Administrative Access",
+      "ig": 1,
+      "asset": "users"
+    },
+    {
+      "id": "6.6",
+      "title": "Establish and Maintain an Inventory of Authentication and Authorization Systems",
+      "ig": 2,
+      "asset": "users"
+    },
+    {
+      "id": "6.7",
+      "title": "Centralize Access Control",
+      "ig": 2,
+      "asset": "users"
+    },
+    {
+      "id": "6.8",
+      "title": "Define and Maintain Role-Based Access Control",
+      "ig": 3,
+      "asset": "data"
+    },
+    {
+      "id": "7.1",
+      "title": "Establish and Maintain a Vulnerability Management Process",
+      "ig": 1,
+      "asset": "applications"
+    },
+    {
+      "id": "7.2",
+      "title": "Establish and Maintain a Remediation Process",
+      "ig": 1,
+      "asset": "applications"
+    },
+    {
+      "id": "7.3",
+      "title": "Perform Automated Operating System Patch Management",
+      "ig": 1,
+      "asset": "applications"
+    },
+    {
+      "id": "7.4",
+      "title": "Perform Automated Application Patch Management",
+      "ig": 1,
+      "asset": "applications"
+    },
+    {
+      "id": "7.5",
+      "title": "Perform Automated Vulnerability Scans of Internal Enterprise Assets",
+      "ig": 2,
+      "asset": "applications"
+    },
+    {
+      "id": "7.6",
+      "title": "Perform Automated Vulnerability Scans of Externally-Exposed Enterprise Assets",
+      "ig": 2,
+      "asset": "applications"
+    },
+    {
+      "id": "7.7",
+      "title": "Remediate Detected Vulnerabilities",
+      "ig": 2,
+      "asset": "applications"
+    },
+    {
+      "id": "8.1",
+      "title": "Establish and Maintain an Audit Log Management Process",
+      "ig": 1,
+      "asset": "network"
+    },
+    {
+      "id": "8.2",
+      "title": "Collect Audit Logs",
+      "ig": 1,
+      "asset": "network"
+    },
+    {
+      "id": "8.3",
+      "title": "Ensure Adequate Audit Log Storage",
+      "ig": 1,
+      "asset": "network"
+    },
+    {
+      "id": "8.4",
+      "title": "Standardize Time Synchronization",
+      "ig": 2,
+      "asset": "network"
+    },
+    {
+      "id": "8.5",
+      "title": "Collect Detailed Audit Logs",
+      "ig": 2,
+      "asset": "network"
+    },
+    {
+      "id": "8.6",
+      "title": "Collect DNS Query Audit Logs",
+      "ig": 2,
+      "asset": "network"
+    },
+    {
+      "id": "8.7",
+      "title": "Collect URL Request Audit Logs",
+      "ig": 2,
+      "asset": "network"
+    },
+    {
+      "id": "8.8",
+      "title": "Collect Command-Line Audit Logs",
+      "ig": 2,
+      "asset": "devices"
+    },
+    {
+      "id": "8.9",
+      "title": "Centralize Audit Logs",
+      "ig": 2,
+      "asset": "network"
+    },
+    {
+      "id": "8.10",
+      "title": "Retain Audit Logs",
+      "ig": 2,
+      "asset": "network"
+    },
+    {
+      "id": "8.11",
+      "title": "Conduct Audit Log Reviews",
+      "ig": 2,
+      "asset": "network"
+    },
+    {
+      "id": "8.12",
+      "title": "Collect Service Provider Logs",
+      "ig": 3,
+      "asset": "data"
+    },
+    {
+      "id": "9.1",
+      "title": "Ensure Use of Only Fully Supported Browsers and Email Clients",
+      "ig": 1,
+      "asset": "applications"
+    },
+    {
+      "id": "9.2",
+      "title": "Use DNS Filtering Services",
+      "ig": 1,
+      "asset": "network"
+    },
+    {
+      "id": "9.3",
+      "title": "Maintain and Enforce Network-Based URL Filters",
+      "ig": 2,
+      "asset": "network"
+    },
+    {
+      "id": "9.4",
+      "title": "Restrict Unnecessary or Unauthorized Browser and Email Client Extensions",
+      "ig": 2,
+      "asset": "applications"
+    },
+    {
+      "id": "9.5",
+      "title": "Implement DMARC",
+      "ig": 2,
+      "asset": "network"
+    },
+    {
+      "id": "9.6",
+      "title": "Block Unnecessary File Types",
+      "ig": 2,
+      "asset": "network"
+    },
+    {
+      "id": "9.7",
+      "title": "Deploy and Maintain Email Server Anti-Malware Protections",
+      "ig": 3,
+      "asset": "network"
+    },
+    {
+      "id": "10.1",
+      "title": "Deploy and Maintain Anti-Malware Software",
+      "ig": 1,
+      "asset": "devices"
+    },
+    {
+      "id": "10.2",
+      "title": "Configure Automatic Anti-Malware Signature Updates",
+      "ig": 1,
+      "asset": "devices"
+    },
+    {
+      "id": "10.3",
+      "title": "Disable Autorun and Autoplay for Removable Media",
+      "ig": 1,
+      "asset": "devices"
+    },
+    {
+      "id": "10.4",
+      "title": "Configure Automatic Anti-Malware Scanning of Removable Media",
+      "ig": 2,
+      "asset": "devices"
+    },
+    {
+      "id": "10.5",
+      "title": "Enable Anti-Exploitation Features",
+      "ig": 2,
+      "asset": "devices"
+    },
+    {
+      "id": "10.6",
+      "title": "Centrally Manage Anti-Malware Software",
+      "ig": 2,
+      "asset": "devices"
+    },
+    {
+      "id": "10.7",
+      "title": "Use Behavior-Based Anti-Malware Software",
+      "ig": 2,
+      "asset": "devices"
+    },
+    {
+      "id": "11.1",
+      "title": "Establish and Maintain a Data Recovery Process",
+      "ig": 1,
+      "asset": "data"
+    },
+    {
+      "id": "11.2",
+      "title": "Perform Automated Backups",
+      "ig": 1,
+      "asset": "data"
+    },
+    {
+      "id": "11.3",
+      "title": "Protect Recovery Data",
+      "ig": 1,
+      "asset": "data"
+    },
+    {
+      "id": "11.4",
+      "title": "Establish and Maintain an Isolated Instance of Recovery Data",
+      "ig": 1,
+      "asset": "data"
+    },
+    {
+      "id": "11.5",
+      "title": "Test Data Recovery",
+      "ig": 2,
+      "asset": "data"
+    },
+    {
+      "id": "12.1",
+      "title": "Ensure Network Infrastructure is Up-to-Date",
+      "ig": 1,
+      "asset": "network"
+    },
+    {
+      "id": "12.2",
+      "title": "Establish and Maintain a Secure Network Architecture",
+      "ig": 2,
+      "asset": "network"
+    },
+    {
+      "id": "12.3",
+      "title": "Securely Manage Network Infrastructure",
+      "ig": 2,
+      "asset": "network"
+    },
+    {
+      "id": "12.4",
+      "title": "Establish and Maintain Architecture Diagram(s)",
+      "ig": 2,
+      "asset": "network"
+    },
+    {
+      "id": "12.5",
+      "title": "Centralize Network Authentication, Authorization, and Auditing (AAA)",
+      "ig": 2,
+      "asset": "network"
+    },
+    {
+      "id": "12.6",
+      "title": "Use of Secure Network Management and Communication Protocols",
+      "ig": 2,
+      "asset": "network"
+    },
+    {
+      "id": "12.7",
+      "title": "Ensure Remote Devices Utilize a VPN and are Connecting to an Enterprise's AAA Infrastructure",
+      "ig": 2,
+      "asset": "devices"
+    },
+    {
+      "id": "12.8",
+      "title": "Establish and Maintain Dedicated Computing Resources For all Administrative Work",
+      "ig": 3,
+      "asset": "devices"
+    },
+    {
+      "id": "13.1",
+      "title": "Centralize Security Event Alerting",
+      "ig": 2,
+      "asset": "network"
+    },
+    {
+      "id": "13.2",
+      "title": "Deploy a Host-Based Intrusion Detection Solution",
+      "ig": 2,
+      "asset": "devices"
+    },
+    {
+      "id": "13.3",
+      "title": "Deploy a Network Intrusion Detection Solution",
+      "ig": 2,
+      "asset": "network"
+    },
+    {
+      "id": "13.4",
+      "title": "Perform Traffic Filtering Between Network Segments",
+      "ig": 2,
+      "asset": "network"
+    },
+    {
+      "id": "13.5",
+      "title": "Manage Access Control for Remote Assets",
+      "ig": 2,
+      "asset": "devices"
+    },
+    {
+      "id": "13.6",
+      "title": "Collect Network Traffic Flow Logs",
+      "ig": 2,
+      "asset": "network"
+    },
+    {
+      "id": "13.7",
+      "title": "Deploy a Host-Based Intrusion Prevention Solution",
+      "ig": 3,
+      "asset": "devices"
+    },
+    {
+      "id": "13.8",
+      "title": "Deploy a Network Intrusion Prevention Solution",
+      "ig": 3,
+      "asset": "network"
+    },
+    {
+      "id": "13.9",
+      "title": "Deploy Port-Level Access Control",
+      "ig": 3,
+      "asset": "devices"
+    },
+    {
+      "id": "13.10",
+      "title": "Perform Application Layer Filtering",
+      "ig": 3,
+      "asset": "network"
+    },
+    {
+      "id": "13.11",
+      "title": "Tune Security Event Alerting Thresholds",
+      "ig": 3,
+      "asset": "network"
+    },
+    {
+      "id": "14.1",
+      "title": "Establish and Maintain a Security Awareness Program",
+      "ig": 1,
+      "asset": "otros"
+    },
+    {
+      "id": "14.2",
+      "title": "Train Workforce Members to Recognize Social Engineering Attacks",
+      "ig": 1,
+      "asset": "otros"
+    },
+    {
+      "id": "14.3",
+      "title": "Train Workforce Members on Authentication Best Practices",
+      "ig": 1,
+      "asset": "otros"
+    },
+    {
+      "id": "14.4",
+      "title": "Train Workforce on Data Handling Best Practices",
+      "ig": 1,
+      "asset": "otros"
+    },
+    {
+      "id": "14.5",
+      "title": "Train Workforce Members on Causes of Unintentional Data Exposure",
+      "ig": 1,
+      "asset": "otros"
+    },
+    {
+      "id": "14.6",
+      "title": "Train Workforce Members on Recognizing and Reporting Security Incidents",
+      "ig": 1,
+      "asset": "otros"
+    },
+    {
+      "id": "14.7",
+      "title": "Train Workforce on How to Identify and Report if Their Enterprise Assets are Missing Security Updates",
+      "ig": 1,
+      "asset": "otros"
+    },
+    {
+      "id": "14.8",
+      "title": "Train Workforce on the Dangers of Connecting to and Transmitting Enterprise Data Over Insecure Networks",
+      "ig": 1,
+      "asset": "otros"
+    },
+    {
+      "id": "14.9",
+      "title": "Conduct Role-Specific Security Awareness and Skills Training",
+      "ig": 2,
+      "asset": "otros"
+    },
+    {
+      "id": "15.1",
+      "title": "Establish and Maintain an Inventory of Service Providers",
+      "ig": 1,
+      "asset": "otros"
+    },
+    {
+      "id": "15.2",
+      "title": "Establish and Maintain a Service Provider Management Policy",
+      "ig": 2,
+      "asset": "otros"
+    },
+    {
+      "id": "15.3",
+      "title": "Classify Service Providers",
+      "ig": 2,
+      "asset": "otros"
+    },
+    {
+      "id": "15.4",
+      "title": "Ensure Service Provider Contracts Include Security Requirements",
+      "ig": 2,
+      "asset": "otros"
+    },
+    {
+      "id": "15.5",
+      "title": "Assess Service Providers",
+      "ig": 3,
+      "asset": "otros"
+    },
+    {
+      "id": "15.6",
+      "title": "Monitor Service Providers",
+      "ig": 3,
+      "asset": "data"
+    },
+    {
+      "id": "15.7",
+      "title": "Securely Decommission Service Providers",
+      "ig": 3,
+      "asset": "data"
+    },
+    {
+      "id": "16.1",
+      "title": "Establish and Maintain a Secure Application Development Process",
+      "ig": 2,
+      "asset": "applications"
+    },
+    {
+      "id": "16.2",
+      "title": "Establish and Maintain a Process to Accept and Address Software Vulnerabilities",
+      "ig": 2,
+      "asset": "applications"
+    },
+    {
+      "id": "16.3",
+      "title": "Perform Root Cause Analysis on Security Vulnerabilities",
+      "ig": 2,
+      "asset": "applications"
+    },
+    {
+      "id": "16.4",
+      "title": "Establish and Manage an Inventory of Third-Party Software Components",
+      "ig": 2,
+      "asset": "applications"
+    },
+    {
+      "id": "16.5",
+      "title": "Use Up-to-Date and Trusted Third-Party Software Components",
+      "ig": 2,
+      "asset": "applications"
+    },
+    {
+      "id": "16.6",
+      "title": "Establish and Maintain a Severity Rating System and Process for Application Vulnerabilities",
+      "ig": 2,
+      "asset": "applications"
+    },
+    {
+      "id": "16.7",
+      "title": "Use Standard Hardening Configuration Templates for Application Infrastructure",
+      "ig": 2,
+      "asset": "applications"
+    },
+    {
+      "id": "16.8",
+      "title": "Separate Production and Non-Production Systems",
+      "ig": 2,
+      "asset": "applications"
+    },
+    {
+      "id": "16.9",
+      "title": "Train Developers in Application Security Concepts and Secure Coding",
+      "ig": 2,
+      "asset": "applications"
+    },
+    {
+      "id": "16.10",
+      "title": "Apply Secure Design Principles in Application Architectures",
+      "ig": 2,
+      "asset": "applications"
+    },
+    {
+      "id": "16.11",
+      "title": "Leverage Vetted Modules or Services for Application Security Components",
+      "ig": 2,
+      "asset": "applications"
+    },
+    {
+      "id": "16.12",
+      "title": "Implement Code-Level Security Checks",
+      "ig": 3,
+      "asset": "applications"
+    },
+    {
+      "id": "16.13",
+      "title": "Conduct Application Penetration Testing",
+      "ig": 3,
+      "asset": "applications"
+    },
+    {
+      "id": "16.14",
+      "title": "Conduct Threat Modeling",
+      "ig": 3,
+      "asset": "applications"
+    },
+    {
+      "id": "17.1",
+      "title": "Designate Personnel to Manage Incident Handling",
+      "ig": 1,
+      "asset": "otros"
+    },
+    {
+      "id": "17.2",
+      "title": "Establish and Maintain Contact Information for Reporting Security Incidents",
+      "ig": 1,
+      "asset": "otros"
+    },
+    {
+      "id": "17.3",
+      "title": "Establish and Maintain an Enterprise Process for Reporting Incidents",
+      "ig": 1,
+      "asset": "otros"
+    },
+    {
+      "id": "17.4",
+      "title": "Establish and Maintain an Incident Response Process",
+      "ig": 2,
+      "asset": "otros"
+    },
+    {
+      "id": "17.5",
+      "title": "Assign Key Roles and Responsibilities",
+      "ig": 2,
+      "asset": "otros"
+    },
+    {
+      "id": "17.6",
+      "title": "Define Mechanisms for Communicating During Incident Response",
+      "ig": 2,
+      "asset": "otros"
+    },
+    {
+      "id": "17.7",
+      "title": "Conduct Routine Incident Response Exercises",
+      "ig": 2,
+      "asset": "otros"
+    },
+    {
+      "id": "17.8",
+      "title": "Conduct Post-Incident Reviews",
+      "ig": 2,
+      "asset": "otros"
+    },
+    {
+      "id": "17.9",
+      "title": "Establish and Maintain Security Incident Thresholds",
+      "ig": 3,
+      "asset": "otros"
+    },
+    {
+      "id": "18.1",
+      "title": "Establish and Maintain a Penetration Testing Program",
+      "ig": 2,
+      "asset": "otros"
+    },
+    {
+      "id": "18.2",
+      "title": "Perform Periodic External Penetration Tests",
+      "ig": 2,
+      "asset": "network"
+    },
+    {
+      "id": "18.3",
+      "title": "Remediate Penetration Test Findings",
+      "ig": 2,
+      "asset": "network"
+    },
+    {
+      "id": "18.4",
+      "title": "Validate Security Measures",
+      "ig": 3,
+      "asset": "network"
+    },
+    {
+      "id": "18.5",
+      "title": "Perform Periodic Internal Penetration Tests",
+      "ig": 3,
+      "asset": "otros"
+    }
+  ]
+}

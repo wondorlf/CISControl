@@ -1,0 +1,1865 @@
+{
+  "meta": {
+    "id": "cis-controls",
+    "version": "8.1",
+    "nombre": "CIS Critical Security Controls v8.1",
+    "idioma": "es",
+    "generado": "2026-11-24",
+    "licencia": "CC BY-NC-ND 4.0 (CIS). Títulos y descripciones en español son redacción propia.",
+    "fuenteIds": "data/source/cis-v8.1-ids.json",
+    "conteos": {
+      "ig1": 56,
+      "ig2": 130,
+      "ig3": 153
+    },
+    "activos": {
+      "devices": "Dispositivos",
+      "applications": "Aplicaciones",
+      "data": "Datos",
+      "network": "Red",
+      "users": "Usuarios",
+      "otros": "Personas y procesos"
+    }
+  },
+  "controles": [
+    {
+      "id": 1,
+      "titulo": "Inventario y control de activos empresariales",
+      "descripcion": "Saber qué equipos existen, quién los usa y cuáles están autorizados.",
+      "activos": [
+        "devices",
+        "data"
+      ]
+    },
+    {
+      "id": 2,
+      "titulo": "Inventario y control de activos de software",
+      "descripcion": "Saber qué programas están instalados y retirar lo que no corresponde.",
+      "activos": [
+        "applications"
+      ]
+    },
+    {
+      "id": 3,
+      "titulo": "Protección de datos",
+      "descripcion": "Clasificar, cifrar, retener y borrar los datos según su sensibilidad.",
+      "activos": [
+        "data",
+        "users"
+      ]
+    },
+    {
+      "id": 4,
+      "titulo": "Configuración segura de activos y software",
+      "descripcion": "Que todo equipo y servicio nazca con una configuración segura y conocida.",
+      "activos": [
+        "devices",
+        "applications",
+        "network"
+      ]
+    },
+    {
+      "id": 5,
+      "titulo": "Gestión de cuentas",
+      "descripcion": "Tener cuentas nominales, únicas y con privilegios mínimos.",
+      "activos": [
+        "users"
+      ]
+    },
+    {
+      "id": 6,
+      "titulo": "Gestión del control de acceso",
+      "descripcion": "Conceder y retirar acceso con reglas claras y verificación multifactor.",
+      "activos": [
+        "users",
+        "data"
+      ]
+    },
+    {
+      "id": 7,
+      "titulo": "Gestión continua de vulnerabilidades",
+      "descripcion": "Encontrar y corregir fallas antes de que alguien las aproveche.",
+      "activos": [
+        "applications",
+        "network"
+      ]
+    },
+    {
+      "id": 8,
+      "titulo": "Gestión de registros de auditoría",
+      "descripcion": "Guardar evidencia de lo que pasa para poder investigar y demostrar.",
+      "activos": [
+        "network",
+        "devices"
+      ]
+    },
+    {
+      "id": 9,
+      "titulo": "Protecciones de correo y navegador web",
+      "descripcion": "Reducir el correo malicioso y el riesgo del navegador.",
+      "activos": [
+        "applications",
+        "network"
+      ]
+    },
+    {
+      "id": 10,
+      "titulo": "Defensas contra malware",
+      "descripcion": "Impedir que el malware se instale o se ejecute.",
+      "activos": [
+        "devices"
+      ]
+    },
+    {
+      "id": 11,
+      "titulo": "Recuperación de datos",
+      "descripcion": "Poder recuperar los datos cuando algo falla.",
+      "activos": [
+        "data"
+      ]
+    },
+    {
+      "id": 12,
+      "titulo": "Gestión de la infraestructura de red",
+      "descripcion": "Diseñar y administrar la red para que sea resistente y auditable.",
+      "activos": [
+        "network"
+      ]
+    },
+    {
+      "id": 13,
+      "titulo": "Monitoreo y defensa de la red",
+      "descripcion": "Detectar y frenar actividad sospechosa en la red y en los equipos.",
+      "activos": [
+        "network",
+        "devices"
+      ]
+    },
+    {
+      "id": 14,
+      "titulo": "Concientización y capacitación en seguridad",
+      "descripcion": "Que las personas reconozcan una estafa y sepan qué hacer.",
+      "activos": [
+        "users"
+      ]
+    },
+    {
+      "id": 15,
+      "titulo": "Gestión de proveedores de servicios",
+      "descripcion": "Controlar el riesgo que entra por proveedores y terceros.",
+      "activos": [
+        "otros"
+      ]
+    },
+    {
+      "id": 16,
+      "titulo": "Seguridad del software de aplicaciones",
+      "descripcion": "Construir software con seguridad desde el diseño hasta el despliegue.",
+      "activos": [
+        "applications"
+      ]
+    },
+    {
+      "id": 17,
+      "titulo": "Gestión de respuesta a incidentes",
+      "descripcion": "Responder a incidentes con roles, contacto y proceso probado.",
+      "activos": [
+        "otros"
+      ]
+    },
+    {
+      "id": 18,
+      "titulo": "Pruebas de penetración",
+      "descripcion": "Comprobar con ataques controlados que las defensas funcionan.",
+      "activos": [
+        "network",
+        "otros"
+      ]
+    }
+  ],
+  "salvaguardas": [
+    {
+      "id": "1.1",
+      "control": 1,
+      "titulo": "Mantener un inventario detallado de activos",
+      "tituloFuente": "Establish and Maintain Detailed Enterprise Asset Inventory",
+      "ig": 1,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "1.2",
+      "control": 1,
+      "titulo": "Tratar los activos no autorizados",
+      "tituloFuente": "Address Unauthorized Assets",
+      "ig": 1,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "1.3",
+      "control": 1,
+      "titulo": "Usar una herramienta de descubrimiento activo",
+      "tituloFuente": "Utilize an Active Discovery Tool",
+      "ig": 2,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "1.4",
+      "control": 1,
+      "titulo": "Usar los registros DHCP para actualizar el inventario",
+      "tituloFuente": "Use Dynamic Host Configuration Protocol (DHCP) Logging to Update Enterprise Asset Inventory",
+      "ig": 2,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "1.5",
+      "control": 1,
+      "titulo": "Usar una herramienta de descubrimiento pasivo",
+      "tituloFuente": "Use a Passive Asset Discovery Tool",
+      "ig": 3,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "2.1",
+      "control": 2,
+      "titulo": "Mantener un inventario de software",
+      "tituloFuente": "Establish and Maintain a Software Inventory",
+      "ig": 1,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "2.2",
+      "control": 2,
+      "titulo": "Asegurar que el software autorizado tenga soporte vigente",
+      "tituloFuente": "Ensure Authorized Software is Currently Supported",
+      "ig": 1,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "2.3",
+      "control": 2,
+      "titulo": "Tratar el software no autorizado",
+      "tituloFuente": "Address Unauthorized Software",
+      "ig": 1,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "2.4",
+      "control": 2,
+      "titulo": "Usar herramientas automáticas de inventario de software",
+      "tituloFuente": "Utilize Automated Software Inventory Tools",
+      "ig": 2,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "2.5",
+      "control": 2,
+      "titulo": "Permitir solo software autorizado",
+      "tituloFuente": "Allowlist Authorized Software",
+      "ig": 2,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "2.6",
+      "control": 2,
+      "titulo": "Permitir solo bibliotecas autorizadas",
+      "tituloFuente": "Allowlist Authorized Libraries",
+      "ig": 2,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "2.7",
+      "control": 2,
+      "titulo": "Permitir solo scripts autorizados",
+      "tituloFuente": "Allowlist Authorized Scripts",
+      "ig": 3,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "3.1",
+      "control": 3,
+      "titulo": "Definir y mantener un proceso de gestión de datos",
+      "tituloFuente": "Establish and Maintain a Data Management Process",
+      "ig": 1,
+      "activo": "data",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "3.2",
+      "control": 3,
+      "titulo": "Mantener un inventario de datos",
+      "tituloFuente": "Establish and Maintain a Data Inventory",
+      "ig": 1,
+      "activo": "data",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "3.3",
+      "control": 3,
+      "titulo": "Configurar listas de control de acceso a los datos",
+      "tituloFuente": "Configure Data Access Control Lists",
+      "ig": 1,
+      "activo": "data",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "3.4",
+      "control": 3,
+      "titulo": "Aplicar retención de datos",
+      "tituloFuente": "Enforce Data Retention",
+      "ig": 1,
+      "activo": "data",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "3.5",
+      "control": 3,
+      "titulo": "Eliminar los datos de forma segura",
+      "tituloFuente": "Securely Dispose of Data",
+      "ig": 1,
+      "activo": "data",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "3.6",
+      "control": 3,
+      "titulo": "Cifrar los datos en los equipos de usuario final",
+      "tituloFuente": "Encrypt Data on End-User Devices",
+      "ig": 1,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "3.7",
+      "control": 3,
+      "titulo": "Definir y mantener un esquema de clasificación de datos",
+      "tituloFuente": "Establish and Maintain a Data Classification Scheme",
+      "ig": 2,
+      "activo": "data",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "3.8",
+      "control": 3,
+      "titulo": "Documentar los flujos de datos",
+      "tituloFuente": "Document Data Flows",
+      "ig": 2,
+      "activo": "data",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "3.9",
+      "control": 3,
+      "titulo": "Cifrar los datos en medios extraíbles",
+      "tituloFuente": "Encrypt Data on Removable Media",
+      "ig": 2,
+      "activo": "data",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "3.10",
+      "control": 3,
+      "titulo": "Cifrar los datos sensibles en tránsito",
+      "tituloFuente": "Encrypt Sensitive Data in Transit",
+      "ig": 2,
+      "activo": "data",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "3.11",
+      "control": 3,
+      "titulo": "Cifrar los datos sensibles en reposo",
+      "tituloFuente": "Encrypt Sensitive Data at Rest",
+      "ig": 2,
+      "activo": "data",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "3.12",
+      "control": 3,
+      "titulo": "Segmentar el procesamiento y almacenamiento según sensibilidad",
+      "tituloFuente": "Segment Data Processing and Storage Based on Sensitivity",
+      "ig": 2,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "3.13",
+      "control": 3,
+      "titulo": "Desplegar una solución de prevención de pérdida de datos",
+      "tituloFuente": "Deploy a Data Loss Prevention Solution",
+      "ig": 3,
+      "activo": "data",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "3.14",
+      "control": 3,
+      "titulo": "Registrar el acceso a datos sensibles",
+      "tituloFuente": "Log Sensitive Data Access",
+      "ig": 3,
+      "activo": "data",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "4.1",
+      "control": 4,
+      "titulo": "Definir y mantener un proceso de configuración segura",
+      "tituloFuente": "Establish and Maintain a Secure Configuration Process",
+      "ig": 1,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "4.2",
+      "control": 4,
+      "titulo": "Definir configuración segura para la infraestructura de red",
+      "tituloFuente": "Establish and Maintain a Secure Configuration Process for Network Infrastructure",
+      "ig": 1,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "4.3",
+      "control": 4,
+      "titulo": "Configurar el bloqueo automático de sesión",
+      "tituloFuente": "Configure Automatic Session Locking on Enterprise Assets",
+      "ig": 1,
+      "activo": "users",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "4.4",
+      "control": 4,
+      "titulo": "Implementar y gestionar firewall en servidores",
+      "tituloFuente": "Implement and Manage a Firewall on Servers",
+      "ig": 1,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "4.5",
+      "control": 4,
+      "titulo": "Implementar y gestionar firewall en equipos de usuario",
+      "tituloFuente": "Implement and Manage a Firewall on End-User Devices",
+      "ig": 1,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "4.6",
+      "control": 4,
+      "titulo": "Gestionar de forma segura activos y software",
+      "tituloFuente": "Securely Manage Enterprise Assets and Software",
+      "ig": 1,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "4.7",
+      "control": 4,
+      "titulo": "Gestionar las cuentas por defecto",
+      "tituloFuente": "Manage Default Accounts on Enterprise Assets and Software",
+      "ig": 1,
+      "activo": "users",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "4.8",
+      "control": 4,
+      "titulo": "Desinstalar o deshabilitar servicios innecesarios",
+      "tituloFuente": "Uninstall or Disable Unnecessary Services on Enterprise Assets and Software",
+      "ig": 2,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "4.9",
+      "control": 4,
+      "titulo": "Configurar servidores DNS de confianza",
+      "tituloFuente": "Configure Trusted DNS Servers on Enterprise Assets",
+      "ig": 2,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "4.10",
+      "control": 4,
+      "titulo": "Forzar el bloqueo automático de dispositivos portátiles",
+      "tituloFuente": "Enforce Automatic Device Lockout on Portable End-User Devices",
+      "ig": 2,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "4.11",
+      "control": 4,
+      "titulo": "Habilitar el borrado remoto en dispositivos portátiles",
+      "tituloFuente": "Enforce Remote Wipe Capability on Portable End-User Devices",
+      "ig": 2,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "4.12",
+      "control": 4,
+      "titulo": "Separar espacios de trabajo en dispositivos móviles",
+      "tituloFuente": "Separate Enterprise Workspaces on Mobile End-User Devices",
+      "ig": 3,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "5.1",
+      "control": 5,
+      "titulo": "Mantener un inventario de cuentas",
+      "tituloFuente": "Establish and Maintain an Inventory of Accounts",
+      "ig": 1,
+      "activo": "users",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "5.2",
+      "control": 5,
+      "titulo": "Usar contraseñas únicas",
+      "tituloFuente": "Use Unique Passwords",
+      "ig": 1,
+      "activo": "users",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "5.3",
+      "control": 5,
+      "titulo": "Deshabilitar cuentas inactivas",
+      "tituloFuente": "Disable Dormant Accounts",
+      "ig": 1,
+      "activo": "users",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "5.4",
+      "control": 5,
+      "titulo": "Restringir privilegios de administrador a cuentas dedicadas",
+      "tituloFuente": "Restrict Administrator Privileges to Dedicated Administrator Accounts",
+      "ig": 1,
+      "activo": "users",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "5.5",
+      "control": 5,
+      "titulo": "Mantener un inventario de cuentas de servicio",
+      "tituloFuente": "Establish and Maintain an Inventory of Service Accounts",
+      "ig": 2,
+      "activo": "users",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "5.6",
+      "control": 5,
+      "titulo": "Centralizar la gestión de cuentas",
+      "tituloFuente": "Centralize Account Management",
+      "ig": 2,
+      "activo": "users",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "6.1",
+      "control": 6,
+      "titulo": "Definir un proceso para conceder acceso",
+      "tituloFuente": "Establish an Access Granting Process",
+      "ig": 1,
+      "activo": "users",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "6.2",
+      "control": 6,
+      "titulo": "Definir un proceso para revocar acceso",
+      "tituloFuente": "Establish an Access Revoking Process",
+      "ig": 1,
+      "activo": "users",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "6.3",
+      "control": 6,
+      "titulo": "Exigir MFA en aplicaciones expuestas a internet",
+      "tituloFuente": "Require MFA for Externally-Exposed Applications",
+      "ig": 1,
+      "activo": "users",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "6.4",
+      "control": 6,
+      "titulo": "Exigir MFA para el acceso remoto a la red",
+      "tituloFuente": "Require MFA for Remote Network Access",
+      "ig": 1,
+      "activo": "users",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "6.5",
+      "control": 6,
+      "titulo": "Exigir MFA para el acceso administrativo",
+      "tituloFuente": "Require MFA for Administrative Access",
+      "ig": 1,
+      "activo": "users",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "6.6",
+      "control": 6,
+      "titulo": "Mantener un inventario de sistemas de autenticación y autorización",
+      "tituloFuente": "Establish and Maintain an Inventory of Authentication and Authorization Systems",
+      "ig": 2,
+      "activo": "users",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "6.7",
+      "control": 6,
+      "titulo": "Centralizar el control de acceso",
+      "tituloFuente": "Centralize Access Control",
+      "ig": 2,
+      "activo": "users",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "6.8",
+      "control": 6,
+      "titulo": "Definir y mantener control de acceso basado en roles",
+      "tituloFuente": "Define and Maintain Role-Based Access Control",
+      "ig": 3,
+      "activo": "data",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "7.1",
+      "control": 7,
+      "titulo": "Definir y mantener un proceso de gestión de vulnerabilidades",
+      "tituloFuente": "Establish and Maintain a Vulnerability Management Process",
+      "ig": 1,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "7.2",
+      "control": 7,
+      "titulo": "Definir y mantener un proceso de remediación",
+      "tituloFuente": "Establish and Maintain a Remediation Process",
+      "ig": 1,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "7.3",
+      "control": 7,
+      "titulo": "Aplicar parches de sistema operativo de forma automática",
+      "tituloFuente": "Perform Automated Operating System Patch Management",
+      "ig": 1,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "7.4",
+      "control": 7,
+      "titulo": "Aplicar parches de aplicaciones de forma automática",
+      "tituloFuente": "Perform Automated Application Patch Management",
+      "ig": 1,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "7.5",
+      "control": 7,
+      "titulo": "Escanear vulnerabilidades de activos internos de forma automática",
+      "tituloFuente": "Perform Automated Vulnerability Scans of Internal Enterprise Assets",
+      "ig": 2,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "7.6",
+      "control": 7,
+      "titulo": "Escanear activos expuestos a internet de forma automática",
+      "tituloFuente": "Perform Automated Vulnerability Scans of Externally-Exposed Enterprise Assets",
+      "ig": 2,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "7.7",
+      "control": 7,
+      "titulo": "Remendar las vulnerabilidades detectadas",
+      "tituloFuente": "Remediate Detected Vulnerabilities",
+      "ig": 2,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "8.1",
+      "control": 8,
+      "titulo": "Definir y mantener un proceso de gestión de registros",
+      "tituloFuente": "Establish and Maintain an Audit Log Management Process",
+      "ig": 1,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "8.2",
+      "control": 8,
+      "titulo": "Recolectar registros de auditoría",
+      "tituloFuente": "Collect Audit Logs",
+      "ig": 1,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "8.3",
+      "control": 8,
+      "titulo": "Garantizar almacenamiento suficiente de registros",
+      "tituloFuente": "Ensure Adequate Audit Log Storage",
+      "ig": 1,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "8.4",
+      "control": 8,
+      "titulo": "Estandarizar la sincronización de hora",
+      "tituloFuente": "Standardize Time Synchronization",
+      "ig": 2,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "8.5",
+      "control": 8,
+      "titulo": "Recolectar registros detallados de auditoría",
+      "tituloFuente": "Collect Detailed Audit Logs",
+      "ig": 2,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "8.6",
+      "control": 8,
+      "titulo": "Recolectar registros de consultas DNS",
+      "tituloFuente": "Collect DNS Query Audit Logs",
+      "ig": 2,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "8.7",
+      "control": 8,
+      "titulo": "Recolectar registros de solicitudes de URL",
+      "tituloFuente": "Collect URL Request Audit Logs",
+      "ig": 2,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "8.8",
+      "control": 8,
+      "titulo": "Recolectar registros de línea de comandos",
+      "tituloFuente": "Collect Command-Line Audit Logs",
+      "ig": 2,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "8.9",
+      "control": 8,
+      "titulo": "Centralizar los registros de auditoría",
+      "tituloFuente": "Centralize Audit Logs",
+      "ig": 2,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "8.10",
+      "control": 8,
+      "titulo": "Conservar los registros de auditoría",
+      "tituloFuente": "Retain Audit Logs",
+      "ig": 2,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "8.11",
+      "control": 8,
+      "titulo": "Revisar los registros de auditoría",
+      "tituloFuente": "Conduct Audit Log Reviews",
+      "ig": 2,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "8.12",
+      "control": 8,
+      "titulo": "Recolectar registros de proveedores de servicios",
+      "tituloFuente": "Collect Service Provider Logs",
+      "ig": 3,
+      "activo": "data",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "9.1",
+      "control": 9,
+      "titulo": "Usar solo navegadores y clientes de correo con soporte",
+      "tituloFuente": "Ensure Use of Only Fully Supported Browsers and Email Clients",
+      "ig": 1,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "9.2",
+      "control": 9,
+      "titulo": "Usar servicios de filtrado DNS",
+      "tituloFuente": "Use DNS Filtering Services",
+      "ig": 1,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "9.3",
+      "control": 9,
+      "titulo": "Mantener y aplicar filtros de URL en la red",
+      "tituloFuente": "Maintain and Enforce Network-Based URL Filters",
+      "ig": 2,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "9.4",
+      "control": 9,
+      "titulo": "Restringir extensiones innecesarias en navegador y correo",
+      "tituloFuente": "Restrict Unnecessary or Unauthorized Browser and Email Client Extensions",
+      "ig": 2,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "9.5",
+      "control": 9,
+      "titulo": "Implementar DMARC",
+      "tituloFuente": "Implement DMARC",
+      "ig": 2,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "9.6",
+      "control": 9,
+      "titulo": "Bloquear tipos de archivo innecesarios",
+      "tituloFuente": "Block Unnecessary File Types",
+      "ig": 2,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "9.7",
+      "control": 9,
+      "titulo": "Desplegar protección antimalware en el servidor de correo",
+      "tituloFuente": "Deploy and Maintain Email Server Anti-Malware Protections",
+      "ig": 3,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "10.1",
+      "control": 10,
+      "titulo": "Desplegar y mantener software antimalware",
+      "tituloFuente": "Deploy and Maintain Anti-Malware Software",
+      "ig": 1,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "10.2",
+      "control": 10,
+      "titulo": "Actualizar automáticamente las firmas antimalware",
+      "tituloFuente": "Configure Automatic Anti-Malware Signature Updates",
+      "ig": 1,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "10.3",
+      "control": 10,
+      "titulo": "Deshabilitar autorun y autoplay en medios extraíbles",
+      "tituloFuente": "Disable Autorun and Autoplay for Removable Media",
+      "ig": 1,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "10.4",
+      "control": 10,
+      "titulo": "Escanear automáticamente los medios extraíbles",
+      "tituloFuente": "Configure Automatic Anti-Malware Scanning of Removable Media",
+      "ig": 2,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "10.5",
+      "control": 10,
+      "titulo": "Habilitar protecciones contra exploits",
+      "tituloFuente": "Enable Anti-Exploitation Features",
+      "ig": 2,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "10.6",
+      "control": 10,
+      "titulo": "Gestionar el antimalware de forma centralizada",
+      "tituloFuente": "Centrally Manage Anti-Malware Software",
+      "ig": 2,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "10.7",
+      "control": 10,
+      "titulo": "Usar antimalware basado en comportamiento",
+      "tituloFuente": "Use Behavior-Based Anti-Malware Software",
+      "ig": 2,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "11.1",
+      "control": 11,
+      "titulo": "Definir y mantener un proceso de recuperación de datos",
+      "tituloFuente": "Establish and Maintain a Data Recovery Process",
+      "ig": 1,
+      "activo": "data",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "11.2",
+      "control": 11,
+      "titulo": "Realizar copias de seguridad automáticas",
+      "tituloFuente": "Perform Automated Backups",
+      "ig": 1,
+      "activo": "data",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "11.3",
+      "control": 11,
+      "titulo": "Proteger los datos de recuperación",
+      "tituloFuente": "Protect Recovery Data",
+      "ig": 1,
+      "activo": "data",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "11.4",
+      "control": 11,
+      "titulo": "Mantener una copia aislada de los datos de recuperación",
+      "tituloFuente": "Establish and Maintain an Isolated Instance of Recovery Data",
+      "ig": 1,
+      "activo": "data",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "11.5",
+      "control": 11,
+      "titulo": "Probar la recuperación de datos",
+      "tituloFuente": "Test Data Recovery",
+      "ig": 2,
+      "activo": "data",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "12.1",
+      "control": 12,
+      "titulo": "Mantener actualizada la infraestructura de red",
+      "tituloFuente": "Ensure Network Infrastructure is Up-to-Date",
+      "ig": 1,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "12.2",
+      "control": 12,
+      "titulo": "Definir y mantener una arquitectura de red segura",
+      "tituloFuente": "Establish and Maintain a Secure Network Architecture",
+      "ig": 2,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "12.3",
+      "control": 12,
+      "titulo": "Gestionar de forma segura la infraestructura de red",
+      "tituloFuente": "Securely Manage Network Infrastructure",
+      "ig": 2,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "12.4",
+      "control": 12,
+      "titulo": "Mantener diagramas de arquitectura",
+      "tituloFuente": "Establish and Maintain Architecture Diagram(s)",
+      "ig": 2,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "12.5",
+      "control": 12,
+      "titulo": "Centralizar autenticación, autorización y auditoría de red",
+      "tituloFuente": "Centralize Network Authentication, Authorization, and Auditing (AAA)",
+      "ig": 2,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "12.6",
+      "control": 12,
+      "titulo": "Usar protocolos seguros de gestión y comunicación",
+      "tituloFuente": "Use of Secure Network Management and Communication Protocols",
+      "ig": 2,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "12.7",
+      "control": 12,
+      "titulo": "Exigir VPN y autenticación central a los dispositivos remotos",
+      "tituloFuente": "Ensure Remote Devices Utilize a VPN and are Connecting to an Enterprise's AAA Infrastructure",
+      "ig": 2,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "12.8",
+      "control": 12,
+      "titulo": "Mantener equipos dedicados para tareas administrativas",
+      "tituloFuente": "Establish and Maintain Dedicated Computing Resources For all Administrative Work",
+      "ig": 3,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "13.1",
+      "control": 13,
+      "titulo": "Centralizar las alertas de eventos de seguridad",
+      "tituloFuente": "Centralize Security Event Alerting",
+      "ig": 2,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "13.2",
+      "control": 13,
+      "titulo": "Desplegar detección de intrusiones en el host",
+      "tituloFuente": "Deploy a Host-Based Intrusion Detection Solution",
+      "ig": 2,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "13.3",
+      "control": 13,
+      "titulo": "Desplegar detección de intrusiones en la red",
+      "tituloFuente": "Deploy a Network Intrusion Detection Solution",
+      "ig": 2,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "13.4",
+      "control": 13,
+      "titulo": "Filtrar tráfico entre segmentos de red",
+      "tituloFuente": "Perform Traffic Filtering Between Network Segments",
+      "ig": 2,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "13.5",
+      "control": 13,
+      "titulo": "Gestionar el control de acceso de activos remotos",
+      "tituloFuente": "Manage Access Control for Remote Assets",
+      "ig": 2,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "13.6",
+      "control": 13,
+      "titulo": "Recolectar registros de flujo de red",
+      "tituloFuente": "Collect Network Traffic Flow Logs",
+      "ig": 2,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "13.7",
+      "control": 13,
+      "titulo": "Desplegar prevención de intrusiones en el host",
+      "tituloFuente": "Deploy a Host-Based Intrusion Prevention Solution",
+      "ig": 3,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "13.8",
+      "control": 13,
+      "titulo": "Desplegar prevención de intrusiones en la red",
+      "tituloFuente": "Deploy a Network Intrusion Prevention Solution",
+      "ig": 3,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "13.9",
+      "control": 13,
+      "titulo": "Desplegar control de acceso por puerto",
+      "tituloFuente": "Deploy Port-Level Access Control",
+      "ig": 3,
+      "activo": "devices",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "13.10",
+      "control": 13,
+      "titulo": "Aplicar filtrado en la capa de aplicación",
+      "tituloFuente": "Perform Application Layer Filtering",
+      "ig": 3,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "13.11",
+      "control": 13,
+      "titulo": "Ajustar los umbrales de las alertas de seguridad",
+      "tituloFuente": "Tune Security Event Alerting Thresholds",
+      "ig": 3,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "14.1",
+      "control": 14,
+      "titulo": "Definir y mantener un programa de concientización",
+      "tituloFuente": "Establish and Maintain a Security Awareness Program",
+      "ig": 1,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "14.2",
+      "control": 14,
+      "titulo": "Capacitar en reconocimiento de ingeniería social",
+      "tituloFuente": "Train Workforce Members to Recognize Social Engineering Attacks",
+      "ig": 1,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "14.3",
+      "control": 14,
+      "titulo": "Capacitar en buenas prácticas de autenticación",
+      "tituloFuente": "Train Workforce Members on Authentication Best Practices",
+      "ig": 1,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "14.4",
+      "control": 14,
+      "titulo": "Capacitar en manejo de datos",
+      "tituloFuente": "Train Workforce on Data Handling Best Practices",
+      "ig": 1,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "14.5",
+      "control": 14,
+      "titulo": "Capacitar sobre exposición involuntaria de datos",
+      "tituloFuente": "Train Workforce Members on Causes of Unintentional Data Exposure",
+      "ig": 1,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "14.6",
+      "control": 14,
+      "titulo": "Capacitar en reconocimiento y reporte de incidentes",
+      "tituloFuente": "Train Workforce Members on Recognizing and Reporting Security Incidents",
+      "ig": 1,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "14.7",
+      "control": 14,
+      "titulo": "Capacitar en identificar equipos sin actualizaciones",
+      "tituloFuente": "Train Workforce on How to Identify and Report if Their Enterprise Assets are Missing Security Updates",
+      "ig": 1,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "14.8",
+      "control": 14,
+      "titulo": "Capacitar sobre el riesgo de las redes inseguras",
+      "tituloFuente": "Train Workforce on the Dangers of Connecting to and Transmitting Enterprise Data Over Insecure Networks",
+      "ig": 1,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "14.9",
+      "control": 14,
+      "titulo": "Capacitar según el rol de cada persona",
+      "tituloFuente": "Conduct Role-Specific Security Awareness and Skills Training",
+      "ig": 2,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "15.1",
+      "control": 15,
+      "titulo": "Mantener un inventario de proveedores de servicios",
+      "tituloFuente": "Establish and Maintain an Inventory of Service Providers",
+      "ig": 1,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "15.2",
+      "control": 15,
+      "titulo": "Definir y mantener una política de gestión de proveedores",
+      "tituloFuente": "Establish and Maintain a Service Provider Management Policy",
+      "ig": 2,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "15.3",
+      "control": 15,
+      "titulo": "Clasificar los proveedores de servicios",
+      "tituloFuente": "Classify Service Providers",
+      "ig": 2,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "15.4",
+      "control": 15,
+      "titulo": "Incluir requisitos de seguridad en los contratos",
+      "tituloFuente": "Ensure Service Provider Contracts Include Security Requirements",
+      "ig": 2,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "15.5",
+      "control": 15,
+      "titulo": "Evaluar a los proveedores de servicios",
+      "tituloFuente": "Assess Service Providers",
+      "ig": 3,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "15.6",
+      "control": 15,
+      "titulo": "Monitorear a los proveedores de servicios",
+      "tituloFuente": "Monitor Service Providers",
+      "ig": 3,
+      "activo": "data",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "15.7",
+      "control": 15,
+      "titulo": "Retirar proveedores de servicios de forma segura",
+      "tituloFuente": "Securely Decommission Service Providers",
+      "ig": 3,
+      "activo": "data",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "16.1",
+      "control": 16,
+      "titulo": "Definir y mantener un proceso de desarrollo seguro",
+      "tituloFuente": "Establish and Maintain a Secure Application Development Process",
+      "ig": 2,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "16.2",
+      "control": 16,
+      "titulo": "Definir un proceso para recibir y tratar vulnerabilidades de software",
+      "tituloFuente": "Establish and Maintain a Process to Accept and Address Software Vulnerabilities",
+      "ig": 2,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "16.3",
+      "control": 16,
+      "titulo": "Analizar la causa raíz de las vulnerabilidades",
+      "tituloFuente": "Perform Root Cause Analysis on Security Vulnerabilities",
+      "ig": 2,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "16.4",
+      "control": 16,
+      "titulo": "Mantener un inventario de componentes de terceros",
+      "tituloFuente": "Establish and Manage an Inventory of Third-Party Software Components",
+      "ig": 2,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "16.5",
+      "control": 16,
+      "titulo": "Usar componentes de terceros actualizados y confiables",
+      "tituloFuente": "Use Up-to-Date and Trusted Third-Party Software Components",
+      "ig": 2,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "16.6",
+      "control": 16,
+      "titulo": "Definir un sistema de severidad para vulnerabilidades de aplicación",
+      "tituloFuente": "Establish and Maintain a Severity Rating System and Process for Application Vulnerabilities",
+      "ig": 2,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "16.7",
+      "control": 16,
+      "titulo": "Usar plantillas de endurecimiento en la infraestructura de aplicación",
+      "tituloFuente": "Use Standard Hardening Configuration Templates for Application Infrastructure",
+      "ig": 2,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "16.8",
+      "control": 16,
+      "titulo": "Separar producción de los ambientes que no son producción",
+      "tituloFuente": "Separate Production and Non-Production Systems",
+      "ig": 2,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "16.9",
+      "control": 16,
+      "titulo": "Capacitar a desarrolladores en seguridad de aplicaciones",
+      "tituloFuente": "Train Developers in Application Security Concepts and Secure Coding",
+      "ig": 2,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "16.10",
+      "control": 16,
+      "titulo": "Aplicar principios de diseño seguro en las aplicaciones",
+      "tituloFuente": "Apply Secure Design Principles in Application Architectures",
+      "ig": 2,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "16.11",
+      "control": 16,
+      "titulo": "Usar módulos o servicios verificados para componentes de seguridad",
+      "tituloFuente": "Leverage Vetted Modules or Services for Application Security Components",
+      "ig": 2,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "16.12",
+      "control": 16,
+      "titulo": "Implementar revisiones de seguridad en el código",
+      "tituloFuente": "Implement Code-Level Security Checks",
+      "ig": 3,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "16.13",
+      "control": 16,
+      "titulo": "Ejecutar pruebas de penetración de aplicaciones",
+      "tituloFuente": "Conduct Application Penetration Testing",
+      "ig": 3,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "16.14",
+      "control": 16,
+      "titulo": "Realizar modelado de amenazas",
+      "tituloFuente": "Conduct Threat Modeling",
+      "ig": 3,
+      "activo": "applications",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "17.1",
+      "control": 17,
+      "titulo": "Designar personal para gestionar incidentes",
+      "tituloFuente": "Designate Personnel to Manage Incident Handling",
+      "ig": 1,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "17.2",
+      "control": 17,
+      "titulo": "Mantener contactos para reportar incidentes de seguridad",
+      "tituloFuente": "Establish and Maintain Contact Information for Reporting Security Incidents",
+      "ig": 1,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "17.3",
+      "control": 17,
+      "titulo": "Definir un proceso institucional para reportar incidentes",
+      "tituloFuente": "Establish and Maintain an Enterprise Process for Reporting Incidents",
+      "ig": 1,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "17.4",
+      "control": 17,
+      "titulo": "Definir y mantener un proceso de respuesta a incidentes",
+      "tituloFuente": "Establish and Maintain an Incident Response Process",
+      "ig": 2,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "17.5",
+      "control": 17,
+      "titulo": "Asignar roles y responsabilidades clave",
+      "tituloFuente": "Assign Key Roles and Responsibilities",
+      "ig": 2,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "17.6",
+      "control": 17,
+      "titulo": "Definir mecanismos de comunicación durante incidentes",
+      "tituloFuente": "Define Mechanisms for Communicating During Incident Response",
+      "ig": 2,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "17.7",
+      "control": 17,
+      "titulo": "Realizar ejercicios periódicos de respuesta a incidentes",
+      "tituloFuente": "Conduct Routine Incident Response Exercises",
+      "ig": 2,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "17.8",
+      "control": 17,
+      "titulo": "Realizar revisiones posteriores al incidente",
+      "tituloFuente": "Conduct Post-Incident Reviews",
+      "ig": 2,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "17.9",
+      "control": 17,
+      "titulo": "Definir y mantener umbrales de incidentes de seguridad",
+      "tituloFuente": "Establish and Maintain Security Incident Thresholds",
+      "ig": 3,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "18.1",
+      "control": 18,
+      "titulo": "Definir y mantener un programa de pruebas de penetración",
+      "tituloFuente": "Establish and Maintain a Penetration Testing Program",
+      "ig": 2,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "18.2",
+      "control": 18,
+      "titulo": "Ejecutar pruebas de penetración externas periódicas",
+      "tituloFuente": "Perform Periodic External Penetration Tests",
+      "ig": 2,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "18.3",
+      "control": 18,
+      "titulo": "Remendar los hallazgos de las pruebas de penetración",
+      "tituloFuente": "Remediate Penetration Test Findings",
+      "ig": 2,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "18.4",
+      "control": 18,
+      "titulo": "Validar las medidas de seguridad",
+      "tituloFuente": "Validate Security Measures",
+      "ig": 3,
+      "activo": "network",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    },
+    {
+      "id": "18.5",
+      "control": 18,
+      "titulo": "Ejecutar pruebas de penetración internas periódicas",
+      "tituloFuente": "Perform Periodic Internal Penetration Tests",
+      "ig": 3,
+      "activo": "otros",
+      "nist": null,
+      "iso": [],
+      "mapeo": "orientativo"
+    }
+  ]
+}

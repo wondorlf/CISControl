@@ -1,0 +1,319 @@
+{
+  "1.5": {
+    "que": "Monitorear el tráfico de red pasivamente (sin enviar paquetes) para descubrir activos que el escaneo activo no ve.",
+    "pasos": [
+      "Despliega sensores de tráfico (Zeek/Bro, Corelight, Darktrace, ExtraHop, NetWitness) en puntos estratégicos (core, DMZ, enlaces cloud).",
+      "Analiza: MACs, IPs, hostnames, certificados TLS, User-Agents, protocolos, patrones de comunicación para construir inventario pasivo.",
+      "Correlaciona con inventario activo; investiga activos solo en pasivo (shadow IT, IoT, OT, dispositivos sin agente)."
+    ],
+    "ejemplo": "Zeek en TAP del core detecta 15 dispositivos con certificados TLS autofirmados y tráfico MQTT; son sensores industriales no inventariados en la red OT.",
+    "evidencia": "Dashboard de descubrimiento pasivo (activos solo pasivos, nuevos por día), correlación con inventario activo y plan de regularización.",
+    "error": "Depender solo de escaneo activo y no ver dispositivos que no responden a ping/ARP (firewall local, IoT dormido, OT aislado).",
+    "esfuerzo": "alto",
+    "impacto": 4
+  },
+  "2.7": {
+    "que": "Controlar qué scripts (PowerShell, Bash, Python, JavaScript, VBScript, JScript, WSF, PSP1) pueden ejecutarse en la entidad.",
+    "pasos": [
+      "Inventaría motores de script presentes: PowerShell (Windows), Bash/Python (Linux), WSH (Windows), Node.js, Java.",
+      "Define lista permitida por hash/ruta/firma: scripts firmados por TI, rutas aprobadas (C:\\Scripts\\Corp\\*), perfiles PowerShell restringidos.",
+      "Aplica: PowerShell Constrained Language Mode, AppLocker/WDAC reglas de script, Linux: noexec en /tmp, /dev/shm, auditd en execve de intérpretes."
+    ],
+    "ejemplo": "Entidad permite solo scripts firmados con certificado corporativo; un analista intenta correr script descargado de GitHub → bloqueado por AppLocker + evento 8007 en SIEM.",
+    "evidencia": "Política AppLocker/WDAC/Constrained Language exportada, lista de hashes/ruta/firmas permitidas y log de bloqueos.",
+    "error": "Controlar solo .ps1 y dejar .py, .sh, .js, .vbs, .bat, .cmd sin restricción.",
+    "esfuerzo": "alto",
+    "impacto": 5
+  },
+  "3.13": {
+    "que": "Desplegar una solución DLP (Data Loss Prevention) que detecte y bloquee la salida no autorizada de datos sensibles (endpoint, red, cloud, email).",
+    "pasos": [
+      "Define políticas: patrones (regex CC, NIT, historia clínica, tarjeta), diccionarios, huellas (fingerprinting) de documentos clasificados, machine learning.",
+      "Vectores: Endpoint (agente DLP), Red (proxy/ICAP), Email (gateway DLP), Cloud (CASB/API), Impresión, USB, Clipboard, Screen capture.",
+      "Acciones: bloquear, cifrar, cuarentena, alertar, educar (popup al usuario), logging forense; modo monitor → bloquear progresivo."
+    ],
+    "ejemplo": "Un empleado adjunta Excel con 5,000 historias clínicas a Gmail personal; DLP Endpoint detecta patrón 'historia clínica' + fingerprinting → bloquea subida + alerta SOC + popup educativo.",
+    "evidencia": "Políticas DLP configuradas, log de incidentes (bloqueos/alertas), reporte mensual de falsos positivos/negativos y prueba de penetración DLP.",
+    "error": "Instalar DLP solo en email y dejar endpoint, cloud y USB sin cobertura; el dato sale por donde no miras.",
+    "esfuerzo": "alto",
+    "impacto": 5
+  },
+  "3.14": {
+    "que": "Registrar quién accede a qué datos sensibles, cuándo, desde dónde y qué hace (leer, escribir, copiar, exportar, imprimir).",
+    "pasos": [
+      "Bases de datos: auditoría nativa (SQL Server Audit, Oracle Audit Vault, PostgreSQL pgaudit, MySQL Enterprise Audit) → tabla, columna, usuario, query, timestamp.",
+      "Archivos: File Server Auditing (Windows 4663, Linux auditd/fanotify) + DLP endpoint para copiar/imprimir.",
+      "Cloud: CloudTrail (S3, RDS, DynamoDB), Audit Logs (GCP), Diagnostic Settings (Azure) → DataRead, DataWrite, ListObjects.",
+      "Centraliza en SIEM; alerta en accesos anómalos (horario, volumen, usuario, geoIP, primer acceso)."
+    ],
+    "ejemplo": "Un analista accede a 500 historias clínicas en 10 min (normal 5/día); SIEM alerta 'Acceso masivo a datos sensibles' → investigación → era reporte autorizado pero sin ticket → se crea ticket retroactivo.",
+    "evidencia": "Configuración de auditoría en BD/archivos/cloud, regla de correlación en SIEM, log de alertas y acta de investigación.",
+    "error": "Auditoría solo de 'SELECT *' y perderse accesos por ORM, vistas, stored procedures, o exportaciones via herramienta BI.",
+    "esfuerzo": "alto",
+    "impacto": 5
+  },
+  "4.12": {
+    "que": "Separar los datos y apps corporativas de los personales en móviles (Android Work Profile, iOS User Enrollment, Samsung Knox, Intune App Protection).",
+    "pasos": [
+      "Elige modelo: BYOD → App Protection Policies (Intune) / Android Work Profile / iOS User Enrollment; COPE/Corporate → Fully Managed + Work Profile.",
+      "Políticas: copia/pega solo dentro del contenedor, backup prohibido, pantalla de bloqueo obligatoria, cifrado obligatorio, apps permitidas/denegadas, certificado cliente para VPN/ZTNA.",
+      "Borrado selectivo: al desinscribir o perder dispositivo, solo se borra el contenedor corporativo (datos, apps, certs, VPN)."
+    ],
+    "ejemplo": "Ejecutivo BYOD con iOS User Enrollment: apps corporativas (Outlook, Teams, SharePoint, app interna) en contenedor gestionado; no puede copiar texto de Outlook a Notes personal; al irse de la empresa, borrado selectivo en 2 min.",
+    "evidencia": "Configuración MDM/App Protection exportada, prueba de restricción copiar/pegar, prueba de borrado selectivo y reporte de compliance de dispositivos.",
+    "error": "Usar solo 'App Protection' sin inscribir el dispositivo (Device Enrollment) y no poder exigir cifrado de disco, bloqueo de pantalla ni borrado completo si se pierde.",
+    "esfuerzo": "medio",
+    "impacto": 4
+  },
+  "6.8": {
+    "que": "Implementar control de acceso basado en roles (RBAC) con roles definidos por funciones de negocio, no por personas, y revisión periódica de accesos (access review).",
+    "pasos": [
+      "Diseña roles: 'Contable-Lectura', 'Contable-Escritura', 'Admin-BD', 'Soporte-Nivel1', 'Auditor-SoloLectura'; cada rol = conjunto de permisos (leer/escribir/ejecutar/admin) sobre recursos.",
+      "Asigna usuarios a roles (no permisos directos); usa grupos anidados (AGDLP en AD, PIM en Entra ID, IAM conditions en cloud).",
+      "Revisión trimestral: dueño del recurso certifica que cada miembro del rol sigue necesitando ese acceso; revoca los que no (recertificación).",
+      "Separación de funciones (SoD): ningún usuario en roles conflictivos (ej. 'Crear proveedor' + 'Aprobar pago')."
+    ],
+    "ejemplo": "Banco: rol 'Operador-Tesorería' = leer cuentas + iniciar transferencia; rol 'Aprobador-Tesorería' = aprobar transferencia. Ningún usuario en ambos. Revisión trimestral en Entra ID PIM con certificación de dueños.",
+    "evidencia": "Matriz de roles → permisos → recursos, configuración PIM/Entra ID/AD groups, actas de recertificación trimestral y matriz SoD.",
+    "error": "Crear roles pero asignar usuarios individuales a permisos directos 'por excepción' y no revisar nunca.",
+    "esfuerzo": "alto",
+    "impacto": 5
+  },
+  "8.12": {
+    "que": "Recopilar logs de seguridad de proveedores SaaS, cloud, MSP, outsourcing (Office 365, Google Workspace, AWS CloudTrail, Azure AD, Okta, Proofpoint, CrowdStrike, MSP firewall).",
+    "pasos": [
+      "Inventaría proveedores con acceso a datos/sistemas: SaaS (colaboración, CRM, ITSM, nómina), Cloud (IaaS, PaaS), MSP (gestionan firewall, servidores, red).",
+      "Habilita exportación: Office 365 → Unified Audit Log / Management Activity API; Google Workspace → Admin Reports API / BigQuery; AWS → CloudTrail a S3/CloudWatch; Azure → Diagnostic Settings a Log Analytics/Event Hub; Okta → System Log API; MSP → contractualmente exigir logs SIEM-ready (CEF/JSON/ECS).",
+      "Normaliza y centraliza en SIEM propio; alerta en anomalías de proveedores (acceso admin inusual, geoIP rara, volumen)."
+    ],
+    "ejemplo": "MSP de firewall accede a consola de gestión desde IP de otro país a las 3 AM; SIEM alerta 'Proveedor acceso admin geo-anómalo' → verificación → era ingeniero de guardia en viaje, se valida con MSP.",
+    "evidencia": "Configuración de exportación en cada proveedor, colector SIEM con logs normalizados, regla de correlación para proveedores y log de alertas.",
+    "error": "Confiar en que el proveedor 'nos avisa si pasa algo' sin tener visibilidad propia de sus accesos a nuestros sistemas.",
+    "esfuerzo": "alto",
+    "impacto": 5
+  },
+  "9.7": {
+    "que": "Instalar y mantener antimalware, antispam, anti-phishing, sandbox y DMARC/DKIM/SPF en el servidor/gateway de correo corporativo.",
+    "pasos": [
+      "Gateway: Exchange Online Protection / Defender for Office 365 / Proofpoint / Mimecast / Cisco ESA / FortiMail / SpamTitan / Scrollout.",
+      "Capas: reputación IP/dominio, SPF/DKIM/DMARC (p=reject), antispam, antimalware (multi-motor), sandbox (adjuntos/URLs), safe links (reescritura URL), anti-phishing (implantación, dominio primo, BEC).",
+      "Política: cuarentena + notificación al usuario + liberación solo por admin; reporte de falsos positivos/negativos."
+    ],
+    "ejemplo": "Correo con factura.pdf (realmente .exe en .pdf) → sandbox detecta comportamiento malicioso → cuarentena → usuario ve 'Mensaje retenido por seguridad' → admin analiza → confirma malware → elimina.",
+    "evidencia": "Configuración de gateway exportada, logs de detecciones (malware, phishing, spam), reporte mensual de métricas (volumen, tasa detección, falsos positivos).",
+    "error": "Tener antispam pero no sandbox ni safe links; el malware de día cero y el phishing con URL legítima comprometida pasan.",
+    "esfuerzo": "medio",
+    "impacto": 5
+  },
+  "12.8": {
+    "que": "Proveer estaciones de trabajo dedicadas y endurecidas (PAW - Privileged Access Workstations) para todas las tareas administrativas (servidores, red, seguridad, cloud, directorio).",
+    "pasos": [
+      "Hardware: portátil/desktop exclusivo para admin (no navegar, no correo, no Office), disco cifrado (BitLocker/LUKS), TPM 2.0, BIOS/UEFI password, Secure Boot, DMA protection.",
+      "SO: Windows 11 Enterprise / Linux hardened (CIS Benchmark), sin apps de usuario, solo herramientas admin (RSAT, PowerShell, SSH, kubectl, Terraform, Ansible, Azure CLI, AWS CLI).",
+      "Acceso: MFA obligatorio (Windows Hello for Business / FIDO2 / Smartcard), sin admin local, LAPS para contraseña local, EPM (Endpoint Privilege Management) para elevación just-in-time.",
+      "Red: solo VLAN gestión / bastion / jump host; sin internet directo (proxy controlado); logging completo (ETW, Sysmon, auditd) a SIEM."
+    ],
+    "ejemplo": "Admin de AD: usa PAW (portátil dedicado) → Windows Hello FIDO2 → RDP a bastion (Just-In-Time via PIM) → RSAT para gestionar AD. No puede abrir navegador, ni correo, ni USB personal.",
+    "evidencia": "Inventario de PAWs con configuración (BitLocker, TPM, Secure Boot, apps instaladas), política de acceso (MFA, PIM, EPM), logs de uso y escaneo CIS Benchmark (score > 90%).",
+    "error": "Permitir que admins gestionen servidores desde su portátil diario (con correo, navegador, USB, apps personales) sin endurecimiento ni aislamiento de red.",
+    "esfuerzo": "alto",
+    "impacto": 5
+  },
+  "13.7": {
+    "que": "Desplegar HIPS/EDR con capacidad de prevención (bloqueo automático) en endpoints y servidores: inyección, credencial dumping, lateral movement, living-off-the-land, ransomware.",
+    "pasos": [
+      "Elige EDR con prevención nativa (Defender for Endpoint block mode, CrowdStrike Falcon Prevent, SentinelOne, Cortex XDR, Elastic Defend prevent).",
+      "Políticas: bloquear + remediar (kill process, quarantine file, isolate host, rollback ransomware); modo 'monitor' solo para tuning inicial (máx 30 días).",
+      "Técnicas cubiertas: T1055 Process Injection, T1003 Credential Dumping, T1021 Remote Services, T1059 Command/Scripting, T1486 Data Encrypted, T1556 Password Filter."
+    ],
+    "ejemplo": "Ransomware intenta cifrar 50,000 archivos en 2 min; EDR detecta 'rapid file modification + entropy increase' → mata proceso + aísla host + rollback de 48,000 archivos desde snapshots locales → 2,000 archivos perdidos (recuperables de backup).",
+    "evidencia": "Configuración de prevención exportada, log de bloqueos reales/prueba (Atomic Red Team, Caldera), métricas de MTTD/MTTR y prueba de rollback ransomware.",
+    "error": "Tener EDR en 'solo detectar' (alert only) por miedo a falsos positivos; el ransomware cifra todo mientras el analista lee la alerta.",
+    "esfuerzo": "alto",
+    "impacto": 5
+  },
+  "13.8": {
+    "que": "Desplegar NIPS/IPS en red (perímetro, DMZ, core, segmentos críticos) con bloqueo automático de exploits, C2, movimiento lateral, exfiltración, scanning.",
+    "pasos": [
+      "Elige: Palo Alto, FortiGate, Check Point, Cisco Firepower/NSA, Suricata IPS (inline + AF_PACKET/NFQUEUE), Zeek + Suricata, Corelight, Darktrace/Detect + Respond.",
+      "Reglas: ET Pro / Talos / Snort VRT + custom (CVEs recientes, exploits conocidos, C2 IOCs, protocol anomaly, file type mismatch).",
+      "Modo: inline (bridge/transparent) o SPAN + block via API (firewall, switch port shutdown, quarantine VLAN); fail-open vs fail-closed según criticidad.",
+      "Tuning: baseline 2 semanas → alert only → block progresivo; whitelist de falsos positivos documentados con dueño y revisión trimestral."
+    ],
+    "ejemplo": "Exploit CVE-2024-XXXX contra servidor web en DMZ; NIPS (Suricata inline) detecta payload en request HTTP → drop packet + reset TCP + alerta SIEM → servidor nunca ve el exploit.",
+    "evidencia": "Arquitectura de despliegue (inline/TAP), reglas habilitadas, log de bloqueos reales/prueba, whitelist documentada y métricas de falsos positivos.",
+    "error": "Poner NIPS solo en modo 'alert' (IDS) y no 'block' (IPS) por 'disponibilidad'; el exploit pasa y compromete el servidor.",
+    "esfuerzo": "alto",
+    "impacto": 5
+  },
+  "13.9": {
+    "que": "Controlar qué dispositivos pueden conectarse a puertos de red (switches, Wi-Fi, VPN) con 802.1X, MAB, profiling y postura de seguridad.",
+    "pasos": [
+      "802.1X (Wired + Wireless): supplicant en endpoint (Windows, macOS, Linux, iOS, Android) → RADIUS (ISE, ClearPass, FreeRADIUS, NPS) → AD/Entra ID + certificado máquina/usuario.",
+      "MAB (MAC Authentication Bypass) para IoT/OT sin supplicant: profiling (DHCP fingerprint, MAC OUI, CDP/LLDP) → VLAN/ACL según perfil (impresora → VLAN IoT, cámara → VLAN CCTV).",
+      "Posture check: agente valida parches, antimalware, cifrado, firewall antes de dar acceso full; si falla → VLAN remediación / solo internet / denegar.",
+      "Guest: portal cautivo + sponsor approval + VLAN aislada + bandwidth limit + expiración."
+    ],
+    "ejemplo": "Empleado conecta portátil corporativo a puerto de pared: 802.1X → certificado máquina + credenciales usuario → RADIUS valida → VLAN Usuarios + ACL dinámica. Visitante conecta: portal cautivo → sponsor aprueba → VLAN Guest (solo internet).",
+    "evidencia": "Configuración 802.1X/MAB en switches/WLC/RADIUS, perfiles de profiling, política de posture check, logs de autenticaciones (éxito/fallo) y prueba de dispositivo no conforme (bloqueado/remediación).",
+    "error": "Tener 802.1X en Wi-Fi pero no en cableado; cualquiera enchufa en puerto de pared y tiene acceso full a la red.",
+    "esfuerzo": "alto",
+    "impacto": 5
+  },
+  "13.10": {
+    "que": "Inspeccionar y filtrar el tráfico en capa 7 (HTTP, DNS, TLS/SNI, FTP, SMTP, SMB, RPC, SSH, RDP, Kubernetes API, gRPC) para bloquear comandos maliciosos, exfiltración, túneles, abuso de protocolos.",
+    "pasos": [
+      "Proxy forward (Zscaler, Netskope, Umbrella, Forcepoint, Squid + ICAP) con SSL inspection (MITM cert corporativo) para HTTP/HTTPS.",
+      "NGFW App-ID (Palo Alto, FortiGate, Check Point) para identificar app sin depender de puerto y aplicar policy (ej. 'block GitHub upload', 'allow GitHub read').",
+      "DNS firewall (Infoblox, Cisco Umbrella, Azure DNS Firewall, PowerDNS + RPZ) para bloquear dominios maliciosos, DGA, tunneling.",
+      "API Gateway / WAF / Service Mesh (Envoy, Istio, Kong, Apigee, AWS API Gateway) para validar schema, rate limit, authz, bloquear inyección en APIs internas."
+    ],
+    "ejemplo": "Usuario intenta 'git push' a repo personal de GitHub desde red corporativa; App-ID identifica 'GitHub' + policy 'block write' → conexion reset + alerta. Usuario clona repo corporativo → allowed.",
+    "evidencia": "Configuración de proxy/NGFW/DNS firewall/API Gateway, políticas de capa 7, logs de bloqueos/permisos y prueba de túnel DNS/HTTP (bloqueado).",
+    "error": "Filtrar solo por IP/puerto (L4) y permitir tráfico HTTPS a cualquier destino sin inspección; el atacante usa HTTPS legítimo para C2 y exfiltración.",
+    "esfuerzo": "alto",
+    "impacto": 5
+  },
+  "13.11": {
+    "que": "Ajustar los umbrales de alertas de seguridad (SIEM, EDR, NDR, Cloud, Email) para reducir ruido (falsos positivos) y no perder señales reales (falsos negativos).",
+    "pasos": [
+      "Baseline: 2-4 semanas en modo 'alert only' midiendo: alertas/día por regla, tasa falso positivo, tiempo de triage, alertas que generan incidente.",
+      "Tuning: suprime reglas con > 90% FP sin valor; agrupa correlacionadas (alert storm); enriquece con threat intel, asset criticality, user risk, geoIP; prioriza por MITRE ATT&CK technique + severity.",
+      "Revisiones: semanal (top 10 reglas ruidosas), mensual (nuevas reglas, threat intel), trimestral (revisión completa umbrales, coverage MITRE).",
+      "Métricas: alertas/día/analista (objetivo < 50), % FP < 10%, MTTD < 30 min, cobertura MITRE > 80% técnicas relevantes."
+    ],
+    "ejemplo": "Regla 'PowerShell execution' genera 500 alertas/día (95% FP legítimos de admins). Tuning: excluye rutas firmadas (C:\\Scripts\\Corp\\*), usuarios admin conocidos, añade enriquecimiento 'entropía comando' → alertas/día = 12 (90% reales).",
+    "evidencia": "Dashboard de tuning (alertas/regla, %FP, MTTD), registro de cambios de umbrales (regla, valor anterior/nuevo, justificación, dueño, fecha) y métricas mensuales.",
+    "error": "Nunca tocar los umbrales default del vendor; analistas ahogados en 2,000 alertas/día y el ransomware real pasa desapercibido.",
+    "esfuerzo": "medio",
+    "impacto": 4
+  },
+  "15.5": {
+    "que": "Evaluar la postura de seguridad de proveedores críticos/altos antes de contratar, anualmente y tras incidentes o cambios mayores en el servicio.",
+    "pasos": [
+      "Cuestionario estandarizado (SIG Lite, CAIQ, VSA, personalizado) + evidencias: SOC2 Type II, ISO 27001, PCI AOC, pentest anual, arquitectura, cifrado, DPA, plan continuidad, subprocesadores.",
+      "Scoring: pondera controles según tu riesgo (datos, acceso, criticidad); umbral mínimo para contratar/renovar.",
+      "Due diligence in situ (visita, entrevista, revisión técnica) para proveedores críticos; cláusula de derecho a auditar en contrato.",
+      "Monitorización continua: Security Ratings (Bitsight, SecurityScorecard, RiskRecon), alertas de brechas públicas, reportes de incidencias del proveedor."
+    ],
+    "ejemplo": "Proveedor SaaS de historia clínica: puntuación 92/100 (SOC2 Type II, ISO 27001, pentest trimestral, cifrado E2E, DPA, RTO 4h). Proveedor de marketing: 45/100 (sin SOC2, sin pentest, subprocesadores opacos) → no se contrata para datos sensibles.",
+    "evidencia": "Cuestionarios completados con scoring, certificaciones y evidencias recopiladas, informe de due diligence in situ (si aplica), dashboard Security Ratings y decisión de contratación/renovación.",
+    "error": "Contratar proveedor crítico basándose solo en 'nos dijeron que son seguros' sin evidencias ni cláusulas contractuales.",
+    "esfuerzo": "alto",
+    "impacto": 5
+  },
+  "15.6": {
+    "que": "Monitorizar continuamente la postura de seguridad de proveedores (Security Ratings, threat intel, alertas de brechas, cambios en certificaciones, acceso anómalo).",
+    "pasos": [
+      "Security Ratings (Bitsight, SecurityScorecard, RiskRecon, UpGuard): score diario, factores (patching, DNS, certs, leaks, config), alertas de caída brusca.",
+      "Threat intel: proveedor aparece en feeds de brechas, ransomware, phishing, C2, credenciales filtradas (DeHashed, HaveIBeenPwned, Intel 471, IBM X-Force).",
+      "Acceso anómalo: logs de proveedores (8.12) → geoIP rara, horario, volumen, nuevos IPs, MFA fallido, privilegio escalado.",
+      "Proceso: alerta → validación → comunicación proveedor (SLA contrato) → plan de acción → seguimiento → decisión (continuar, suspender acceso, terminar)."
+    ],
+    "ejemplo": "SecurityScorecard alerta: proveedor de nómina cae 15 puntos (puerto RDP expuesto + certificado caducado). SOC contacta a proveedor → corrigen en 48h → score recupera → se documenta en ficha del proveedor.",
+    "evidencia": "Dashboard Security Ratings con alertas, feed de threat intel integrado, logs de acceso anómalo de proveedores, actas de comunicación y seguimiento.",
+    "error": "Evaluar al contratar y nunca más mirar; el proveedor sufre brecha 6 meses después y la entidad se entera por prensa.",
+    "esfuerzo": "medio",
+    "impacto": 4
+  },
+  "15.7": {
+    "que": "Retirar proveedores de forma segura: revocar accesos, recuperar/borrar datos, certificar destrucción, actualizar inventario y contratos.",
+    "pasos": [
+      "Offboarding: ticket con fecha fin → revocación inmediata accesos (VPN, SaaS, cloud, red, física, API keys, certificados) → inventario de datos en poder del proveedor.",
+      "Datos: solicitud formal de retorno (formato acordado) + certificado de borrado seguro (NIST 800-88, DoD 5220.22-M) o destrucción física; verificación muestra si posible.",
+      "Contrato: cláusula de offboarding con plazos (accesos 24h, datos 30d), penalizaciones por incumplimiento, supervivencia de confidencialidad.",
+      "Post-offboarding: verificación de no-acceso (escaneo, logs), actualización CMDB/registro proveedores, lecciones aprendidas."
+    ],
+    "ejemplo": "Fin de contrato con MSP de firewall: día 0 → revoca VPN, TACACS+, acceso físico, claves API; día 5 → MSP entrega configuraciones (JSON) + certificado borrado logs; día 10 → verificación escaneo puertos gestión (cerrados) + logs SIEM (0 accesos) → cierre ticket.",
+    "evidencia": "Plan de offboarding ejecutado, certificados de borrado/retorno de datos, verificación técnica de no-acceso, CMDB actualizado y acta de cierre.",
+    "error": "Dar de baja al proveedor en facturación pero dejar accesos VPN, claves API y cuentas en sistemas activos 'por si acaso'.",
+    "esfuerzo": "medio",
+    "impacto": 5
+  },
+  "16.12": {
+    "que": "Integrar análisis de seguridad en el pipeline de código (SAST, SCA, secret scanning, IaC scanning, container scanning, DAST) con gates que bloquean el merge/deploy si hay hallazgos críticos/altos.",
+    "pasos": [
+      "SAST: SonarQube, CodeQL, Semgrep, Checkmarx, Fortify, Veracode → gate: 0 Critical/High nuevos.",
+      "SCA: Dependency-Check, Trivy, Snyk, Dependabot, Renovate → gate: 0 KEV / CVSS ≥ 9 sin fix.",
+      "Secrets: TruffleHog, GitLeaks, GitGuardian, ggshield → gate: 0 secretos reales (claves, tokens, certs).",
+      "IaC: Checkov, tfsec, Terrascan, KICS, cfn-nag → gate: 0 misconfig Critical/High (S3 público, SG 0.0.0.0/0, IAM *).",
+      "Container: Trivy, Grype, Syft, Anchore, Aqua → gate: 0 Critical/High en imagen base + app.",
+      "DAST: OWASP ZAP, Nuclei, Nikto, Burp (CI) → gate: 0 Critical/High en staging."
+    ],
+    "ejemplo": "PR → SAST (CodeQL) + SCA (Trivy) + Secrets (TruffleHog) + IaC (Checkov) → gate falla por 'AWS S3 bucket público' en Terraform → dev corrige → PR pasa → deploy canary → DAST (ZAP) en staging → prod.",
+    "evidencia": "Pipeline CI/CD con gates configurados, reporte de hallazgos bloqueados (último mes), métricas de tiempo de fix y % builds pasando gates en primer intento.",
+    "error": "Tener escáneres pero en modo 'warning' sin gate; los devs.mergean con hallazgos críticos 'para no parar el release'.",
+    "esfuerzo": "alto",
+    "impacto": 5
+  },
+  "16.13": {
+    "que": "Ejecutar pruebas de penetración reales (manual + automatizado) contra aplicaciones en staging/pre-prod antes de cada release mayor y periódicamente en producción.",
+    "pasos": [
+      "Metodología: OWASP WSTG (web), MASTG (móvil), API Security Top 10; técnicas: auth bypass, authz bypass (BOLA, BFLA), injection, broken access control, crypto failures, RCE.",
+      "Alcance: apps críticas (internet-facing, manejo datos sensibles, transaccionales) por release mayor; todas las apps críticas semestral en prod.",
+      "Equipo: interno (AppSec/Red Team) + externo rotativo (proveedor certificado); reporte ejecutivo + técnico + PoC + retest.",
+      "Integración: hallazgos → Jira/GitHub con SLA por severidad; retest automático en siguiente build para regresiones."
+    ],
+    "ejemplo": "Release mayor app banca móvil: pentest interno (2 semanas) + externo (1 semana) → hallazgos: 1 Crítico (BOLA en transferencias), 3 Altos (JWT weak secret, IDOR en contactos, CSP missing) → fix en hotfix → retest → deploy prod.",
+    "evidencia": "Informes de pentest por release, tickets de remediación con SLA, retest evidencias y métricas (hallazgos por release, tiempo fix, recurrencia).",
+    "error": "Hacer pentest solo anual y no por release; el release de junio introduce BOLA que se descubre en pentest de diciembre (6 meses expuesto).",
+    "esfuerzo": "alto",
+    "impacto": 5
+  },
+  "16.14": {
+    "que": "Realizar modelado de amenazas (STRIDE, PASTA, LINDDUN, Attack Trees) en cada feature mayor, arquitectura nueva o cambio significativo para identificar riesgos antes de codificar.",
+    "pasos": [
+      "Cuándo: kickoff de feature mayor, nueva app, migración cloud, integración crítica, cambio de auth/authz, nuevo proveedor.",
+      "Método: STRIDE (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege) sobre diagrama de flujo de datos (DFD).",
+      "Output: lista de amenazas con likelihood/impact, mitigaciones (código, config, infra, proceso), riesgos residuales aceptados con dueño.",
+      "Integración: ADR (Architecture Decision Record) con threat model; gates en CI para validar mitigaciones implementadas (ej. 'rate limit en login' → test en CI)."
+    ],
+    "ejemplo": "Nueva API de pagos: threat model STRIDE → identifica 'Tampering: monto de transacción modificado en tránsito' → mitigación: mTLS entre servicios + firma digital de request (JWS) + validación monto en backend → ADR documentado + test de firma en CI.",
+    "evidencia": "Documentos de threat model por feature, ADRs de seguridad, gates de validación en CI y revisión de arquitectura firmada por Security Architect.",
+    "error": "Hacer threat model 'después de deploy' o solo para auditoría; el feature ya está en prod con riesgos no mitigados.",
+    "esfuerzo": "alto",
+    "impacto": 5
+  },
+  "17.9": {
+    "que": "Definir umbrales claros (cuantitativos y cualitativos) para clasificar un evento de seguridad como incidente y activar el plan de respuesta.",
+    "pasos": [
+      "Criterios cuantitativos: nº registros afectados (> 100 datos personales, > 10 datos salud/financieros), volumen exfiltración (> 100 MB), duración acceso no autorizado (> 1h), nº sistemas comprometidos (> 3).",
+      "Criterios cualitativos: ransomware confirmado, credenciales admin robadas, vulnerabilidad 0-day explotada, insider malicioso, proveedor comprometido, impacto en servicio crítico (RTO superado).",
+      "Matriz de severidad incidente: SEV-1 (crítico, respuesta inmediata, CISO + Legal + Comms), SEV-2 (alto, 1h, IR Lead + Tech), SEV-3 (medio, 4h, SOC), SEV-4 (bajo, 24h, SOC).",
+      "Automatización: SOAR correlaciona alertas → calcula severidad preliminar → notifica on-call según matriz → humano confirma/escalada en 15 min."
+    ],
+    "ejemplo": "EDR detecta cifrado masivo en 2 servidores (SEV-1 automático por 'ransomware confirmado + > 3 sistemas'). SOAR aísla hosts, bloquea C2, alerta on-call SEV-1 → Commander asume en 8 min → plan activado.",
+    "evidencia": "Matriz de umbrales SEV aprobada, reglas SOAR de correlación y cálculo de severidad, log de activaciones SEV (reales/ejercicios) con timestamps y precisión.",
+    "error": "No tener umbrales; cada analista decide si es incidente o no → unos activan plan por phishing genérico, otros no activan por ransomware temprano.",
+    "esfuerzo": "medio",
+    "impacto": 5
+  },
+  "18.4": {
+    "que": "Validar que los controles de seguridad (firewall, EDR, DLP, IAM, backup, cifrado, MFA, segmentación) funcionan como se diseñaron mediante pruebas periódicas automatizadas y manuales.",
+    "pasos": [
+      "Pruebas automatizadas (continuas/CI): Breach and Attack Simulation (BAS) - AttackIQ, Cymulate, SafeBreach, SCYTHE, Red Canary Atomic Test - ejecutan técnicas MITRE ATT&CK contra controles y reportan gaps.",
+      "Pruebas manuales (trimestral/semestral): Purple Team (Red + Blue colaboran), Tabletop técnico, Fire drill (simulación incidente real con controles reales).",
+      "Controles a validar: detección (¿alerta?), prevención (¿bloquea?), respuesta (¿aisla/remedia?), recuperación (¿restaura?), visibilidad (¿loggea?).",
+      "Métricas: % controles validados OK, gaps por control, tiempo de detección/bloqueo, falsos negativos conocidos."
+    ],
+    "ejemplo": "BAS diario (Cymulate) ejecuta 'T1059 PowerShell + T1055 Process Injection' → EDR detecta y bloquea en 12 seg → OK. Firewall rule 'block RDP from internet' → prueba nmap RDP desde VPC externa → drop + log → OK. Backup restore test mensual → RTO 3.5h (objetivo 4h) → OK.",
+    "evidencia": "Dashboard BAS con resultados por técnica/control, informe Purple Team trimestral, acta Fire drill semestral y métricas de validación de controles (cobertura, efectividad).",
+    "error": "Asumir que los controles funcionan porque 'el vendor lo dice' o 'pasó la auditoría hace 6 meses'; el ransomware pasa porque EDR estaba en modo monitor, firewall tenía regla any-any, backup estaba corrupto.",
+    "esfuerzo": "alto",
+    "impacto": 5
+  },
+  "18.5": {
+    "que": "Ejecutar pruebas de penetración desde dentro de la red (asumiendo breach) para validar detección de movimiento lateral, escalada de privilegios, persistencia y acceso a joyas de la corona.",
+    "pasos": [
+      "Escenario: 'Asumimos que un atacante tiene foothold en workstation de usuario estándar (phishing, exploit, credenciales robadas)'.",
+      "Objetivos: escalada local (admin en workstation), movimiento lateral (pass-the-hash, kerberoasting, RDP, WMI, SMB, SSH), persistencia (scheduled tasks, services, WMI, GPO, SSH keys), acceso a Tier 0 (AD, Entra ID, PAM, vaults, BD críticas, claves de cifrado).",
+      "Validación: ¿EDR/HIDS detecta? ¿SIEM correlaciona? ¿NIPS/NDR ve tráfico lateral? ¿IAM/PIM alerta? ¿Segmentación frena? ¿Deception/honeypot atrapa?",
+      "Frecuencia: semestral (purple team) + continua (BAS/Atomic Red Team en staging)."
+    ],
+    "ejemplo": "Purple Team: Red obtiene credenciales usuario estándar → pass-the-hash a servidor de archivos → kerberoasting a cuenta de servicio SQL → admin en BD crítica. Blue: EDR detecta PTH en 3 min, SIEM alerta kerberoasting en 5 min, PIM alerta acceso admin BD en 2 min → segmento frena acceso a Tier 0. Gaps: honeypot no alertó, deception no desplegado en segmento BD.",
+    "evidencia": "Informe Purple Team (técnicas ejecutadas, detecciones, gaps, mejoras), reglas de detección nuevas/ajustadas, métricas MTTD/MTTR por técnica y plan de acción con dueños/fechas.",
+    "error": "Solo hacer pentest externa (desde internet) y nunca probar qué pasa si el atacante ya está adentro (assume breach).",
+    "esfuerzo": "alto",
+    "impacto": 5
+  }
+}

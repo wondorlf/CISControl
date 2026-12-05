@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "titulo": "Palabras clave",
+    "descripcion": "Términos de consulta frecuente en una auditoría de CIS Controls v8.1."
+  },
+  "palabras": [
+    {
+      "termino": "Inventario de activos",
+      "consulta": "inventario de activos"
+    },
+    {
+      "termino": "Software autorizado",
+      "consulta": "software autorizado"
+    },
+    {
+      "termino": "Datos sensibles",
+      "consulta": "datos sensibles"
+    },
+    {
+      "termino": "Configuración segura",
+      "consulta": "configuración segura"
+    },
+    {
+      "termino": "Contraseñas",
+      "consulta": "contraseñas"
+    },
+    {
+      "termino": "MFA",
+      "consulta": "MFA segundo factor"
+    },
+    {
+      "termino": "Permisos de acceso",
+      "consulta": "permisos de acceso"
+    },
+    {
+      "termino": "Cuentas de servicio",
+      "consulta": "cuentas de servicio"
+    },
+    {
+      "termino": "Vulnerabilidades",
+      "consulta": "vulnerabilidades"
+    },
+    {
+      "termino": "Parches",
+      "consulta": "parches"
+    },
+    {
+      "termino": "Registros de auditoría",
+      "consulta": "registros de auditoría"
+    },
+    {
+      "termino": "Phishing",
+      "consulta": "phishing"
+    },
+    {
+      "termino": "Navegador",
+      "consulta": "navegador"
+    },
+    {
+      "termino": "Antimalware",
+      "consulta": "antimalware"
+    },
+    {
+      "termino": "Copias de seguridad",
+      "consulta": "copias de seguridad"
+    },
+    {
+      "termino": "Recuperación",
+      "consulta": "recuperación"
+    },
+    {
+      "termino": "Firewall",
+      "consulta": "firewall"
+    },
+    {
+      "termino": "VPN",
+      "consulta": "VPN"
+    },
+    {
+      "termino": "Segmentación de red",
+      "consulta": "segmentación de red"
+    },
+    {
+      "termino": "Detección de intrusos",
+      "consulta": "detección de intrusos"
+    },
+    {
+      "termino": "Concientización",
+      "consulta": "concientización"
+    },
+    {
+      "termino": "Incidentes",
+      "consulta": "incidentes"
+    },
+    {
+      "termino": "Proveedores",
+      "consulta": "proveedores"
+    },
+    {
+      "termino": "Desarrollo seguro",
+      "consulta": "desarrollo seguro"
+    },
+    {
+      "termino": "Pruebas de penetración",
+      "consulta": "pruebas de penetración"
+    },
+    {
+      "termino": "Correo electrónico",
+      "consulta": "correo electrónico"
+    },
+    {
+      "termino": "Dispositivos móviles",
+      "consulta": "dispositivos móviles"
+    },
+    {
+      "termino": "Cifrado",
+      "consulta": "cifrado"
+    },
+    {
+      "termino": "Retención de datos",
+      "consulta": "retención de datos"
+    },
+    {
+      "termino": "DMARC",
+      "consulta": "DMARC"
+    }
+  ]
+}

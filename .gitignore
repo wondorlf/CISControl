@@ -1,0 +1,52 @@
+# Dependencias
+node_modules/
+
+# Archivos de entorno
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+# API estática generada para GitHub Pages (npm run build:pages)
+public/api/
+
+# Caché
+.cache/
+.eslintcache
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Datos de auditoría (pueden contener datos sensibles)
+data/auditoria/
+*.auditoria.json
+
+# Material de trabajo local (no se publica)
+_local/
+*.docx
+CISBiblia · mockup*.html
+.serena/
+
+# Resultados de pruebas
+playwright-report/
+test-results/
+
+# Temporal
+*.tmp
+temp/

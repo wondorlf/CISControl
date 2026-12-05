@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="CISBiblia: consulta, implementación y auditoría de CIS Controls v8.1. Funciona sin conexión.">
+  <meta name="theme-color" content="#2563EB">
+  <meta name="color-scheme" content="light dark">
+  <title>CISBiblia · CIS Controls v8.1</title>
+  <!-- Rutas relativas: la app se puede publicar en la raíz de un dominio o
+       en un subdirectorio (https://usuario.github.io/repo/). -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <link rel="stylesheet" href="./css/tokens.css?v=2">
+  <link rel="stylesheet" href="./css/app.css?v=2">
+  <link rel="stylesheet" href="./css/print.css?v=2">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">CIS<span>Biblia</span></div>
+          <div class="brand-sub">CIS Controls v8.1</div>
+        </div>
+      </div>
+      <nav class="nav" id="nav">
+        <div class="nav-label micro">Trabajo</div>
+        <button class="nav-item" data-vista="inicio" type="button"></button>
+        <button class="nav-item" data-vista="guia" type="button"></button>
+        <button class="nav-item" data-vista="biblia" type="button"></button>
+        <button class="nav-item" data-vista="mapeos" type="button"></button>
+        <button class="nav-item" data-vista="checklist" type="button"></button>
+        <button class="nav-item" data-vista="evidencias" type="button"></button>
+        <div class="nav-label micro">Resultados</div>
+        <button class="nav-item" data-vista="veredicto" type="button"></button>
+        <button class="nav-item" data-vista="ajustes" type="button"></button>
+      </nav>
+
+    </aside>
+
+    <div class="main">
+      <header class="header">
+        <div class="header-title" id="titulo-vista">Inicio</div>
+        <div class="header-sep" aria-hidden="true"></div>
+        <button class="chip" id="org-chip" type="button" hidden></button>
+        <div class="header-spacer"></div>
+        <span class="badge badge-neutral" id="estado-guardado" title="Estado del guardado"></span>
+        <button class="btn btn-icon btn-ghost" id="btn-tema" type="button" aria-label="Cambiar tema"></button>
+      </header>
+      <main class="content" id="app" tabindex="-1">
+        <div class="card" aria-busy="true">
+          <div class="skeleton sk-line" style="width:30%"></div>
+          <div class="skeleton sk-line" style="width:60%"></div>
+          <div class="skeleton sk-card" style="margin-top:14px"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div class="toast-root" id="toasts" aria-live="polite"></div>
+  <noscript><p style="padding:24px">CISBiblia necesita JavaScript para funcionar.</p></noscript>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

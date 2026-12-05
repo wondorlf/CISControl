@@ -1,0 +1,730 @@
+{
+  "1.1": {
+    "que": "Tener una lista viva de todo equipo que se conecta a la red, con quién lo usa, dónde está y si está autorizado.",
+    "pasos": [
+      "Exporta los arrendamientos DHCP del router y la lista de equipos de tu herramienta de gestión.",
+      "Completa una planilla con nombre, serie, responsable, sede y sistema operativo.",
+      "Escanea la red con nmap -sn y agrega lo que aparezca y no esté en la lista."
+    ],
+    "ejemplo": "Una alcaldía cruza el DHCP del router con su planilla y detecta dos portátiles de contratistas que nadie había registrado.",
+    "evidencia": "Planilla o sistema de inventario con fecha de la última revisión y el registro de los equipos nuevos.",
+    "error": "Actualizar la planilla solo cuando llega un equipo nuevo y olvidar los que se mueven de sede o se dan de baja.",
+    "esfuerzo": "medio",
+    "impacto": 5
+  },
+  "1.2": {
+    "que": "Tener un procedimiento para detectar y resolver equipos que se conectan sin autorización.",
+    "pasos": [
+      "Define qué se considera un activo no autorizado y quién decide si se bloquea o se registra.",
+      "Revisa semanalmente la diferencia entre lo que ve la red y lo que dice el inventario.",
+      "Documenta cada caso: qué equipo era, quién lo conectó y cómo se resolvió."
+    ],
+    "ejemplo": "En un hospital aparece una impresora personal en la red clínica; se documenta, se pasa a la VLAN de invitados y se registra el caso.",
+    "evidencia": "Registro de revisiones semanales con los casos encontrados y su cierre.",
+    "error": "Bloquear el puerto sin avisar al dueño del equipo, lo que genera reclamos y termina en excepciones sin control.",
+    "esfuerzo": "bajo",
+    "impacto": 5
+  },
+  "2.1": {
+    "que": "Saber qué programas están instalados en cada equipo y cuáles están permitidos.",
+    "pasos": [
+      "Recolecta el inventario de software con una herramienta de gestión, no a mano.",
+      "Clasifica cada programa como permitido, restringido o prohibido.",
+      "Revisa el inventario cada trimestre y compara contra la lista aprobada."
+    ],
+    "ejemplo": "Una empresa usa GLPI con su agente para inventariar y detecta que tres equipos siguen con un lector de PDF sin soporte.",
+    "evidencia": "Exportación del inventario de software con fecha y la lista de software autorizado.",
+    "error": "Inventariar solo los equipos de la oficina principal y dejar fuera los portátiles que trabajan en terreno.",
+    "esfuerzo": "medio",
+    "impacto": 4
+  },
+  "2.2": {
+    "que": "Que todo el software permitido siga recibiendo actualizaciones del fabricante.",
+    "pasos": [
+      "Marca en el inventario la fecha de fin de soporte de cada programa y versión.",
+      "Define un reemplazo para lo que esté por vencer antes de que deje de recibir parches.",
+      "Comunica el plan a los usuarios y retira la versión vieja en una fecha concreta."
+    ],
+    "ejemplo": "Se planifica el retiro de Windows Server 2012 R2 con seis meses de anticipación y se migra la aplicación de facturación.",
+    "evidencia": "Matriz de software con fechas de soporte y el plan de reemplazo aprobado.",
+    "error": "Esperar a que el fabricante anuncie el fin de soporte para empezar a planear la migración.",
+    "esfuerzo": "medio",
+    "impacto": 4
+  },
+  "2.3": {
+    "que": "Retirar el software que no está autorizado y evitar que vuelva a instalarse.",
+    "pasos": [
+      "Compara el inventario de software contra la lista oficial.",
+      "Desinstala lo no autorizado o justifica su excepción con fecha de revisión.",
+      "Restringe la instalación de programas a cuentas administrativas."
+    ],
+    "ejemplo": "Se desinstalan tres herramientas de descarga P2P y se activa AppLocker para que los usuarios no puedan reinstalarlas.",
+    "evidencia": "Reporte de software retirado y captura de la política que impide instalar programas.",
+    "error": "Desinstalar sin avisar y sin registrar la excepción, lo que deja el inventario desactualizado otra vez.",
+    "esfuerzo": "bajo",
+    "impacto": 4
+  },
+  "3.1": {
+    "que": "Tener reglas escritas sobre qué datos se guardan, dónde, por cuánto tiempo y quién puede verlos.",
+    "pasos": [
+      "Identifica los datos que maneja la entidad y su nivel de sensibilidad.",
+      "Define responsables, ubicaciones permitidas y plazos de conservación.",
+      "Aprueba el documento y revísalo una vez al año."
+    ],
+    "ejemplo": "Una IPS documenta que la historia clínica se conserva según la norma sectorial y que solo el personal asistencial asignado accede.",
+    "evidencia": "Política de gestión de datos aprobada, con fecha y responsable.",
+    "error": "Copiar una política genérica de internet que no menciona los sistemas ni los plazos reales de la entidad.",
+    "esfuerzo": "medio",
+    "impacto": 4
+  },
+  "3.2": {
+    "que": "Saber dónde está cada dato sensible: qué sistema lo guarda, en qué servidor y quién responde por él.",
+    "pasos": [
+      "Haz una lista de sistemas y bases de datos con datos personales o críticos.",
+      "Registra ubicación física o nube, responsable y nivel de sensibilidad.",
+      "Actualiza el inventario cuando se cree o se retire un sistema."
+    ],
+    "ejemplo": "La entidad descubre que una copia de la base de beneficiarios vive en el computador de un funcionario y la elimina.",
+    "evidencia": "Inventario de datos con sistemas, ubicación, responsable y clasificación.",
+    "error": "Inventariar solo las bases formales y olvidar los archivos de Excel que circulan por correo.",
+    "esfuerzo": "medio",
+    "impacto": 5
+  },
+  "3.3": {
+    "que": "Que solo las personas autorizadas puedan leer o modificar cada conjunto de datos.",
+    "pasos": [
+      "Define grupos de acceso por rol y por área.",
+      "Aplica permisos en el sistema de archivos, la base de datos o la aplicación.",
+      "Revisa los permisos cada seis meses y retira los que sobren."
+    ],
+    "ejemplo": "En el sistema de historias clínicas se separa el acceso de admisión, enfermería y auditoría médica.",
+    "evidencia": "Captura de los grupos y permisos configurados, más el acta de la revisión semestral.",
+    "error": "Dar permisos a nivel de carpeta compartida para toda la entidad porque es más rápido.",
+    "esfuerzo": "medio",
+    "impacto": 5
+  },
+  "3.4": {
+    "que": "Definir cuánto tiempo se guarda cada tipo de dato y qué pasa cuando se cumple el plazo.",
+    "pasos": [
+      "Revisa las obligaciones legales y sectoriales de conservación.",
+      "Asigna un plazo a cada categoría de dato.",
+      "Programa la revisión y el borrado o archivo de lo que ya cumplió su tiempo."
+    ],
+    "ejemplo": "Se eliminan cada año las grabaciones de CCTV que superan los 30 días definidos en la política.",
+    "evidencia": "Tabla de retención aprobada y registro de la última depuración.",
+    "error": "Guardar todo para siempre porque nadie se atreve a borrar, lo que aumenta el riesgo y el costo.",
+    "esfuerzo": "bajo",
+    "impacto": 3
+  },
+  "3.5": {
+    "que": "Borrar los datos de forma que no se puedan recuperar cuando ya no se necesitan.",
+    "pasos": [
+      "Define el método por tipo de medio: borrado seguro, sobrescritura o destrucción física.",
+      "Registra qué se borró, cuándo y quién lo autorizó.",
+      "Verifica que las copias de respaldo también se eliminen según el plazo."
+    ],
+    "ejemplo": "Los discos de equipos dados de baja se destruyen y se levanta un acta con número de serie.",
+    "evidencia": "Acta de destrucción o borrado con fecha, equipo y responsable.",
+    "error": "Formatear el disco y entregarlo a un tercero sin borrado seguro ni acta.",
+    "esfuerzo": "bajo",
+    "impacto": 3
+  },
+  "3.6": {
+    "que": "Que la información de los portátiles y equipos de escritorio quede cifrada en disco.",
+    "pasos": [
+      "Activa BitLocker, LUKS o FileVault desde la herramienta de gestión de equipos.",
+      "Guarda las claves de recuperación en un repositorio controlado, no en el mismo equipo.",
+      "Verifica con un reporte qué porcentaje de equipos está cifrado."
+    ],
+    "ejemplo": "Una empresa activa BitLocker por política de grupo y exige el cifrado para permitir el acceso a la red.",
+    "evidencia": "Reporte de cumplimiento de cifrado con los equipos y su estado.",
+    "error": "Cifrar solo los equipos nuevos y dejar sin cifrar los que ya estaban en uso.",
+    "esfuerzo": "medio",
+    "impacto": 4
+  },
+  "4.1": {
+    "que": "Definir cómo se configura un equipo nuevo para que nazca seguro y todos queden iguales.",
+    "pasos": [
+      "Elige una línea base, por ejemplo un CIS Benchmark o una guía del fabricante.",
+      "Aplícala en una imagen maestra o en una política de configuración.",
+      "Documenta las excepciones con su motivo y revisa la línea base una vez al año."
+    ],
+    "ejemplo": "Se crea una imagen de Windows con servicios innecesarios apagados, firewall activo y actualizaciones automáticas.",
+    "evidencia": "Documento de línea base y captura de la configuración aplicada en un equipo de muestra.",
+    "error": "Configurar equipo por equipo según lo que recuerde el técnico de turno.",
+    "esfuerzo": "alto",
+    "impacto": 5
+  },
+  "4.2": {
+    "que": "Aplicar la misma idea de configuración segura a routers, switches, firewall y puntos de acceso.",
+    "pasos": [
+      "Documenta la configuración base de cada tipo de equipo de red.",
+      "Desactiva servicios de administración que no uses y cambia credenciales por defecto.",
+      "Guarda una copia de la configuración y compara los equipos contra la base."
+    ],
+    "ejemplo": "Los routers MikroTik se configuran con una plantilla: solo Winbox por LAN, SSH con llave y servicios innecesarios apagados.",
+    "evidencia": "Plantilla de configuración y un reporte de cumplimiento por equipo.",
+    "error": "Dejar la administración del router expuesta a internet para poder entrar desde la casa.",
+    "esfuerzo": "medio",
+    "impacto": 5
+  },
+  "4.3": {
+    "que": "Que las sesiones se bloqueen solas cuando la persona se aleja del equipo.",
+    "pasos": [
+      "Configura el bloqueo automático a los 15 minutos o menos por política de grupo.",
+      "Exige contraseña o biometría para desbloquear.",
+      "Comprueba la configuración en una muestra de equipos."
+    ],
+    "ejemplo": "Una secretaría aplica un GPO que bloquea la sesión a los 10 minutos en todas las estaciones.",
+    "evidencia": "Captura de la política aplicada y resultado del comando gpresult en un equipo.",
+    "error": "Confiar en que el usuario bloquee la sesión al levantarse.",
+    "esfuerzo": "bajo",
+    "impacto": 3
+  },
+  "4.4": {
+    "que": "Tener el firewall activo y bien configurado en los servidores.",
+    "pasos": [
+      "Activa el firewall del sistema operativo y define reglas de entrada mínimas.",
+      "Documenta los puertos que sí deben estar abiertos y para qué.",
+      "Revisa las reglas cada semestre y elimina las que ya no se usan."
+    ],
+    "ejemplo": "Un servidor web solo permite 443 desde internet y 3389 desde la red de administración.",
+    "evidencia": "Captura de las reglas del firewall y documento con la justificación de cada puerto.",
+    "error": "Desactivar el firewall para que funcione una aplicación y no volver a activarlo.",
+    "esfuerzo": "bajo",
+    "impacto": 5
+  },
+  "4.5": {
+    "que": "Tener el firewall activo también en los computadores de los usuarios.",
+    "pasos": [
+      "Activa el firewall por política de grupo o herramienta de gestión.",
+      "Permite solo las excepciones que la operación necesita.",
+      "Verifica con un reporte qué equipos lo tienen activo."
+    ],
+    "ejemplo": "Una empresa activa el firewall en todos los portátiles y bloquea el acceso entrante salvo el agente de inventario.",
+    "evidencia": "Reporte de estado del firewall por equipo.",
+    "error": "Permitir todo el tráfico entrante para evitar tickets de soporte.",
+    "esfuerzo": "bajo",
+    "impacto": 4
+  },
+  "4.6": {
+    "que": "Administrar los equipos y el software con canales y cuentas seguras, no con lo primero que funcione.",
+    "pasos": [
+      "Define qué herramientas se usan para administrar equipos y quién puede usarlas.",
+      "Exige autenticación fuerte y registros de auditoría en esas herramientas.",
+      "Revisa el acceso a las consolas de administración cada semestre."
+    ],
+    "ejemplo": "La consola de antivirus y la de gestión de equipos exigen MFA y quedan registradas en el SIEM.",
+    "evidencia": "Lista de herramientas de administración con su control de acceso y registro.",
+    "error": "Compartir una sola cuenta de administrador entre todo el equipo de TI.",
+    "esfuerzo": "medio",
+    "impacto": 4
+  },
+  "4.7": {
+    "que": "Cambiar o deshabilitar las cuentas y contraseñas que vienen de fábrica en equipos y aplicaciones.",
+    "pasos": [
+      "Haz una lista de equipos y aplicaciones con cuentas por defecto.",
+      "Cambia la contraseña, deshabilita la cuenta o cámbiale el nombre según el fabricante.",
+      "Registra el cambio y verifica que ya no se pueda entrar con la credencial original."
+    ],
+    "ejemplo": "Se deshabilita el usuario admin de las cámaras IP y se crea una cuenta nominal para cada operador.",
+    "evidencia": "Registro de cuentas por defecto tratadas y captura del intento de acceso fallido.",
+    "error": "Cambiar solo la contraseña y dejar el mismo nombre de usuario y el panel expuesto.",
+    "esfuerzo": "bajo",
+    "impacto": 5
+  },
+  "5.1": {
+    "que": "Tener una lista de todas las cuentas que existen: personas, servicio, administración y aplicaciones.",
+    "pasos": [
+      "Exporta los usuarios del directorio activo, del correo y de cada sistema crítico.",
+      "Registra el tipo de cuenta, el dueño y la fecha de última revisión.",
+      "Elimina o deshabilita las cuentas que no tengan dueño claro."
+    ],
+    "ejemplo": "Se detectan cinco cuentas genéricas de soporte sin responsable y se deshabilitan.",
+    "evidencia": "Inventario de cuentas con tipo, responsable y estado.",
+    "error": "Inventariar solo el directorio activo y olvidar las cuentas locales de servidores y aplicaciones.",
+    "esfuerzo": "medio",
+    "impacto": 5
+  },
+  "5.2": {
+    "que": "Que cada cuenta tenga una contraseña distinta, larga y no reutilizada.",
+    "pasos": [
+      "Define una política de longitud mínima y bloqueo por intentos fallidos.",
+      "Impide el uso de contraseñas comprometidas con una lista de verificación.",
+      "Ofrece un gestor de contraseñas a quienes deban recordar muchas."
+    ],
+    "ejemplo": "Una entidad exige 14 caracteres, bloquea claves filtradas y entrega Bitwarden o KeePass al equipo de TI.",
+    "evidencia": "Captura de la política de contraseñas y del gestor en uso.",
+    "error": "Cambiar la contraseña cada 30 días, lo que empuja a la gente a escribir variaciones predecibles.",
+    "esfuerzo": "medio",
+    "impacto": 4
+  },
+  "5.3": {
+    "que": "Deshabilitar las cuentas de personas que ya no trabajan o no han entrado en mucho tiempo.",
+    "pasos": [
+      "Define un plazo de inactividad, por ejemplo 45 o 90 días.",
+      "Cruza la lista de personal activo con las cuentas habilitadas.",
+      "Deshabilita y documenta, y elimina después de un periodo de gracia."
+    ],
+    "ejemplo": "Se deshabilitan 12 cuentas de excontratistas que seguían activas después de terminar el contrato.",
+    "evidencia": "Reporte de cuentas deshabilitadas con fecha y autorización.",
+    "error": "Deshabilitar sin revisar si la cuenta era de servicio y romper un proceso automático.",
+    "esfuerzo": "bajo",
+    "impacto": 5
+  },
+  "5.4": {
+    "que": "Que las tareas de administración se hagan con cuentas dedicadas y no con la cuenta diaria.",
+    "pasos": [
+      "Crea cuentas de administrador separadas para cada persona que las necesite.",
+      "Retira privilegios de administrador a las cuentas de uso diario.",
+      "Registra y revisa el uso de las cuentas administrativas."
+    ],
+    "ejemplo": "Un administrador usa juan.perez para correo y adm-jperez solo para servidores, con MFA.",
+    "evidencia": "Captura de la separación de cuentas y del registro de uso administrativo.",
+    "error": "Usar la misma cuenta para todo porque es más cómodo y ahorra cambios.",
+    "esfuerzo": "medio",
+    "impacto": 4
+  },
+  "6.1": {
+    "que": "Tener un proceso claro para decidir quién recibe acceso a qué y con qué aprobación.",
+    "pasos": [
+      "Define quién aprueba el acceso y qué información debe acompañar la solicitud.",
+      "Registra cada solicitud y su aprobación.",
+      "Verifica que el acceso concedido coincida con lo solicitado."
+    ],
+    "ejemplo": "Una IPS exige aprobación del jefe de área y del responsable de seguridad para dar acceso a la historia clínica.",
+    "evidencia": "Formato o flujo de solicitud con aprobaciones y fecha.",
+    "error": "Conceder accesos por WhatsApp o correo verbal sin registro.",
+    "esfuerzo": "medio",
+    "impacto": 4
+  },
+  "6.2": {
+    "que": "Tener un proceso para retirar el acceso el mismo día en que la persona se va o cambia de cargo.",
+    "pasos": [
+      "Incluye el retiro de accesos en la lista de chequeo de retiro de personal.",
+      "Define un plazo máximo, por ejemplo 24 horas.",
+      "Verifica después de cada retiro que las cuentas quedaron deshabilitadas."
+    ],
+    "ejemplo": "Recursos Humanos avisa a TI el último día y TI deshabilita correo, VPN y aplicaciones antes de que termine la jornada.",
+    "evidencia": "Lista de chequeo de retiro firmada y captura de la cuenta deshabilitada.",
+    "error": "Esperar a que alguien de TI se acuerde de que la persona ya no trabaja allí.",
+    "esfuerzo": "bajo",
+    "impacto": 5
+  },
+  "6.3": {
+    "que": "Pedir un segundo factor para entrar a las aplicaciones que están publicadas en internet.",
+    "pasos": [
+      "Identifica las aplicaciones accesibles desde internet.",
+      "Activa MFA en el proveedor de identidad o en cada aplicación.",
+      "Exige su uso y define cómo se entrega un código temporal si se pierde el teléfono."
+    ],
+    "ejemplo": "El correo institucional y el portal de trámites exigen MFA con aplicación autenticadora, no solo SMS.",
+    "evidencia": "Captura de la política de MFA y de un inicio de sesión con segundo factor.",
+    "error": "Activar MFA solo para administradores y dejar el correo de los usuarios sin protección.",
+    "esfuerzo": "medio",
+    "impacto": 5
+  },
+  "6.4": {
+    "que": "Pedir un segundo factor cuando alguien se conecta a la red desde fuera de la oficina.",
+    "pasos": [
+      "Identifica las vías de acceso remoto: VPN, escritorio remoto, portales.",
+      "Exige MFA en la VPN o en el portal de acceso.",
+      "Revisa los registros de conexiones fallidas y bloquea intentos repetidos."
+    ],
+    "ejemplo": "El acceso VPN del hospital exige usuario, contraseña y código del autenticador.",
+    "evidencia": "Captura de la configuración de la VPN y de un inicio de sesión remoto con MFA.",
+    "error": "Publicar el escritorio remoto con contraseña simple y sin segundo factor.",
+    "esfuerzo": "medio",
+    "impacto": 5
+  },
+  "6.5": {
+    "que": "Pedir un segundo factor para las cuentas que administran sistemas y equipos.",
+    "pasos": [
+      "Lista las cuentas con privilegios administrativos.",
+      "Activa MFA en el directorio, en la consola de nube y en los equipos de red.",
+      "Verifica que no queden cuentas de emergencia sin protección."
+    ],
+    "ejemplo": "La consola de administración de Microsoft 365 y el hipervisor exigen MFA para todas las cuentas administrativas.",
+    "evidencia": "Reporte de cuentas administrativas con MFA habilitado.",
+    "error": "Dejar una cuenta de emergencia sin MFA y con contraseña compartida.",
+    "esfuerzo": "medio",
+    "impacto": 5
+  },
+  "7.1": {
+    "que": "Tener un proceso definido para encontrar vulnerabilidades de forma periódica y constante.",
+    "pasos": [
+      "Define qué activos se escanean, con qué herramienta y cada cuánto.",
+      "Asigna un responsable de revisar los resultados.",
+      "Registra los hallazgos y su seguimiento."
+    ],
+    "ejemplo": "Se escanea la red interna cada mes con OpenVAS y los resultados se revisan en la reunión de TI.",
+    "evidencia": "Documento del proceso y reporte del último escaneo con fecha.",
+    "error": "Escanear una vez al año y solo cuando llega una auditoría.",
+    "esfuerzo": "medio",
+    "impacto": 5
+  },
+  "7.2": {
+    "que": "Tener un proceso para corregir lo encontrado, con plazos según la gravedad.",
+    "pasos": [
+      "Define plazos: críticas en días, altas en semanas, medias en el trimestre.",
+      "Asigna responsable y fecha a cada corrección.",
+      "Cierra el hallazgo solo con evidencia de la corrección."
+    ],
+    "ejemplo": "Una vulnerabilidad crítica se corrige en 72 horas y se documenta el parche aplicado.",
+    "evidencia": "Tabla de hallazgos con plazo, responsable y evidencia de cierre.",
+    "error": "Marcar como resuelto sin volver a escanear para comprobarlo.",
+    "esfuerzo": "medio",
+    "impacto": 5
+  },
+  "7.3": {
+    "que": "Que los parches del sistema operativo se instalen solos, sin depender de que alguien los apruebe a mano.",
+    "pasos": [
+      "Activa Windows Update, unattended-upgrades o la herramienta de gestión de parches.",
+      "Define una ventana de mantenimiento y un plan de reinicio.",
+      "Mide el porcentaje de equipos al día cada mes."
+    ],
+    "ejemplo": "Los servidores Linux aplican parches de seguridad automáticamente y reinician en la madrugada del domingo.",
+    "evidencia": "Reporte de cumplimiento de parches por equipo y fecha.",
+    "error": "Aplazar los parches indefinidamente porque el reinicio molesta.",
+    "esfuerzo": "medio",
+    "impacto": 5
+  },
+  "7.4": {
+    "que": "Que las aplicaciones instaladas también se actualicen solas y de forma controlada.",
+    "pasos": [
+      "Usa una herramienta de gestión de parches que cubra navegadores, lectores y ofimática.",
+      "Prueba las actualizaciones en un grupo pequeño antes de desplegarlas a todos.",
+      "Revisa cada mes qué aplicaciones quedaron desactualizadas."
+    ],
+    "ejemplo": "Se actualizan Chrome, Edge, Adobe Reader y Java por la consola de gestión, con un grupo piloto.",
+    "evidencia": "Reporte de versiones por aplicación y equipo.",
+    "error": "Actualizar solo cuando una aplicación deja de funcionar.",
+    "esfuerzo": "medio",
+    "impacto": 4
+  },
+  "8.1": {
+    "que": "Definir qué eventos se registran, dónde se guardan, por cuánto tiempo y quién los revisa.",
+    "pasos": [
+      "Decide qué sistemas son críticos y qué eventos deben registrar.",
+      "Define retención según la norma aplicable y capacidad de almacenamiento.",
+      "Asigna un responsable de revisar los registros y documenta el proceso."
+    ],
+    "ejemplo": "Una entidad define que firewall, servidores y aplicación de trámites registran eventos y se conservan 12 meses.",
+    "evidencia": "Documento del proceso con sistemas, retención y responsable.",
+    "error": "Activar todo el registro posible y no revisar nunca nada.",
+    "esfuerzo": "medio",
+    "impacto": 5
+  },
+  "8.2": {
+    "que": "Recolectar de verdad los registros de sistemas, servidores, firewall y aplicaciones críticas.",
+    "pasos": [
+      "Activa el registro en cada sistema crítico.",
+      "Envíalos a un servidor central por syslog, agente o API.",
+      "Comprueba que lleguen y que se puedan buscar."
+    ],
+    "ejemplo": "Un router MikroTik envía sus registros por syslog a un servidor con Wazuh y se conservan 90 días.",
+    "evidencia": "Captura de la configuración de envío y de un evento recibido en el servidor central.",
+    "error": "Guardar los registros solo en el mismo equipo que se puede comprometer.",
+    "esfuerzo": "medio",
+    "impacto": 5
+  },
+  "8.3": {
+    "que": "Asegurar que el almacenamiento de registros alcance y no se llene en una semana.",
+    "pasos": [
+      "Calcula cuántos eventos por día genera cada sistema.",
+      "Dimensiona el disco o el servicio de logs con margen.",
+      "Configura alertas cuando el uso supere el 80 %."
+    ],
+    "ejemplo": "Se reserva un volumen de 500 GB para logs y se alerta al 80 % de ocupación.",
+    "evidencia": "Captura del uso del almacenamiento y de la alerta configurada.",
+    "error": "Rotar los registros cada día y perder la capacidad de investigar un incidente de la semana pasada.",
+    "esfuerzo": "bajo",
+    "impacto": 4
+  },
+  "9.1": {
+    "que": "Usar solo navegadores y clientes de correo que el fabricante siga actualizando.",
+    "pasos": [
+      "Identifica las versiones instaladas y su fecha de fin de soporte.",
+      "Actualiza o reemplaza los que ya no reciben parches.",
+      "Impide el uso de navegadores alternos sin control."
+    ],
+    "ejemplo": "Se retira Internet Explorer y se estandariza Edge o Chrome actualizado en todas las estaciones.",
+    "evidencia": "Inventario de navegadores y clientes de correo con versión y estado de soporte.",
+    "error": "Mantener un navegador viejo porque una aplicación interna solo funciona allí.",
+    "esfuerzo": "bajo",
+    "impacto": 4
+  },
+  "9.2": {
+    "que": "Filtrar las consultas DNS para bloquear dominios maliciosos conocidos.",
+    "pasos": [
+      "Configura un resolutor DNS con filtrado, por ejemplo en el router o en el firewall.",
+      "Activa la protección de dominios maliciosos y de categorías de riesgo.",
+      "Revisa los bloqueos y ajusta las excepciones necesarias."
+    ],
+    "ejemplo": "Se usa Cloudflare 1.1.1.2 o Quad9 en el firewall para bloquear malware y phishing conocido.",
+    "evidencia": "Captura de la configuración DNS y del reporte de bloqueos.",
+    "error": "Configurar el filtro solo en los equipos y dejar que un usuario cambie el DNS a mano.",
+    "esfuerzo": "bajo",
+    "impacto": 4
+  },
+  "10.1": {
+    "que": "Tener antivirus o EDR instalado y funcionando en todos los equipos.",
+    "pasos": [
+      "Despliega el agente por política o herramienta de gestión.",
+      "Verifica que esté activo y actualizado en cada equipo.",
+      "Revisa las alertas y los equipos sin protección."
+    ],
+    "ejemplo": "Se despliega Defender for Endpoint en servidores y estaciones, con reporte semanal de cobertura.",
+    "evidencia": "Reporte de cobertura con equipos protegidos y excluidos.",
+    "error": "Instalarlo solo en los equipos nuevos y nunca revisar la cobertura.",
+    "esfuerzo": "medio",
+    "impacto": 5
+  },
+  "10.2": {
+    "que": "Que las firmas y motores del antivirus se actualicen solos.",
+    "pasos": [
+      "Activa las actualizaciones automáticas en la consola de gestión.",
+      "Comprueba la fecha de la última firma en una muestra de equipos.",
+      "Alerta si un equipo lleva más de dos días sin actualizar."
+    ],
+    "ejemplo": "La consola muestra que el 98 % de los equipos tiene firmas de menos de 24 horas.",
+    "evidencia": "Reporte de antigüedad de firmas por equipo.",
+    "error": "Confiar en la actualización automática sin verificar que el equipo tenga internet.",
+    "esfuerzo": "bajo",
+    "impacto": 4
+  },
+  "10.3": {
+    "que": "Evitar que un USB o disco externo ejecute programas automáticamente al conectarse.",
+    "pasos": [
+      "Desactiva autorun y autoplay por política de grupo.",
+      "Bloquea la ejecución desde medios extraíbles.",
+      "Explica al personal por qué no se abren archivos desde USB desconocidos."
+    ],
+    "ejemplo": "Una alcaldía desactiva autorun en todas las estaciones y solo permite USB corporativos.",
+    "evidencia": "Captura del registro o de la política aplicada en un equipo.",
+    "error": "Desactivarlo solo en algunos equipos y olvidar los de sala de cómputo.",
+    "esfuerzo": "bajo",
+    "impacto": 3
+  },
+  "11.1": {
+    "que": "Tener definido cómo se respaldan los datos, cada cuánto y quién responde por la recuperación.",
+    "pasos": [
+      "Lista los datos y sistemas críticos y su frecuencia de cambio.",
+      "Define frecuencia, retención y destino de las copias.",
+      "Asigna responsables de ejecutar y de verificar las copias."
+    ],
+    "ejemplo": "La historia clínica se respalda cada 6 horas y los archivos administrativos cada noche.",
+    "evidencia": "Documento del proceso con sistemas, frecuencia, retención y responsables.",
+    "error": "Respaldar todo con la misma frecuencia y priorizar archivos que no son críticos.",
+    "esfuerzo": "medio",
+    "impacto": 5
+  },
+  "11.2": {
+    "que": "Hacer copias de seguridad automáticas, sin depender de que alguien se acuerde.",
+    "pasos": [
+      "Programa la copia diaria o con la frecuencia definida.",
+      "Guarda una copia fuera del equipo original.",
+      "Revisa cada día que el trabajo haya terminado bien."
+    ],
+    "ejemplo": "El NAS copia cada noche los documentos y una copia semanal sale a un disco externo o a la nube.",
+    "evidencia": "Registro del último trabajo de copia exitoso y del histórico de errores.",
+    "error": "Copiar al mismo servidor o al mismo disco, de modo que un fallo borra original y copia.",
+    "esfuerzo": "medio",
+    "impacto": 5
+  },
+  "11.3": {
+    "que": "Proteger las copias para que un atacante no las borre ni las cifre.",
+    "pasos": [
+      "Usa cuentas distintas para respaldar y para restaurar.",
+      "Cifra las copias y guarda la clave aparte.",
+      "Restringe quién puede borrar o modificar el repositorio de copias."
+    ],
+    "ejemplo": "El repositorio de copias usa una cuenta de solo escritura y las credenciales no están en el servidor respaldado.",
+    "evidencia": "Captura de permisos del repositorio y de la configuración de cifrado.",
+    "error": "Guardar la copia con la misma cuenta de administrador que se usa para todo.",
+    "esfuerzo": "medio",
+    "impacto": 5
+  },
+  "11.4": {
+    "que": "Tener al menos una copia aislada, que no se pueda alcanzar desde la red normal.",
+    "pasos": [
+      "Define una copia en un medio desconectado, en otra cuenta o inmutable.",
+      "Programa la rotación y verifica que el aislamiento funcione.",
+      "Documenta cómo se accede a esa copia en una emergencia."
+    ],
+    "ejemplo": "Una copia semanal se guarda en un disco externo que se desconecta al terminar.",
+    "evidencia": "Registro de la copia aislada y captura de que no es accesible desde la red.",
+    "error": "Llamar aislada a una copia que vive en el mismo dominio y con las mismas credenciales.",
+    "esfuerzo": "medio",
+    "impacto": 4
+  },
+  "12.1": {
+    "que": "Mantener router, switches, firewall y puntos de acceso con firmware soportado y actualizado.",
+    "pasos": [
+      "Inventaria los equipos de red y su versión de firmware.",
+      "Revisa el soporte del fabricante y programa la actualización.",
+      "Prueba en un equipo antes de actualizar toda la red."
+    ],
+    "ejemplo": "Se actualiza RouterOS a la versión estable soportada y se documenta el cambio en el router de borde.",
+    "evidencia": "Inventario de red con versión y fecha de última actualización.",
+    "error": "Dejar un switch sin actualizar porque nadie sabe la contraseña.",
+    "esfuerzo": "medio",
+    "impacto": 4
+  },
+  "14.1": {
+    "que": "Tener un programa de concientización con temas, frecuencia y forma de medir si funciona.",
+    "pasos": [
+      "Define temas anuales y una frecuencia mínima, por ejemplo una sesión por trimestre.",
+      "Registra la asistencia y evalúa con una prueba corta.",
+      "Ajusta el programa según los errores que se detectan en la operación."
+    ],
+    "ejemplo": "Una entidad hace una campaña trimestral y simula un correo de phishing para medir la respuesta.",
+    "evidencia": "Cronograma, lista de asistencia y resultados de la evaluación.",
+    "error": "Enviar un PDF una vez al año y no volver a hablar del tema.",
+    "esfuerzo": "bajo",
+    "impacto": 4
+  },
+  "14.2": {
+    "que": "Enseñar a reconocer correos, llamadas y mensajes que intentan engañar a la gente.",
+    "pasos": [
+      "Muestra ejemplos reales de phishing que hayan llegado a la entidad.",
+      "Explica las señales: urgencia, remitente raro, enlaces y adjuntos.",
+      "Haz una simulación y da retroalimentación sin castigar a quien cae."
+    ],
+    "ejemplo": "Se envía un correo simulado de actualización de contraseña y se explica el resultado en una charla de 15 minutos.",
+    "evidencia": "Material usado, lista de asistencia y resultado de la simulación.",
+    "error": "Usar solo ejemplos en inglés que no se parecen a los correos que recibe la entidad.",
+    "esfuerzo": "bajo",
+    "impacto": 4
+  },
+  "14.3": {
+    "que": "Enseñar a usar contraseñas largas, únicas y con segundo factor.",
+    "pasos": [
+      "Explica por qué una frase larga es mejor que una clave corta y complicada.",
+      "Muestra cómo usar el gestor de contraseñas y el autenticador.",
+      "Incluye la práctica en la inducción de personal nuevo."
+    ],
+    "ejemplo": "En la inducción se configura el gestor y el MFA en el celular de cada funcionario nuevo.",
+    "evidencia": "Material de formación y registro de la configuración de MFA.",
+    "error": "Explicar la teoría sin acompañar a la persona a configurar su cuenta.",
+    "esfuerzo": "bajo",
+    "impacto": 3
+  },
+  "14.4": {
+    "que": "Enseñar a manejar la información según su clasificación: dónde guardarla y cómo compartirla.",
+    "pasos": [
+      "Explica los niveles de clasificación que usa la entidad.",
+      "Muestra las herramientas permitidas para compartir datos sensibles.",
+      "Revisa casos reales de envíos por canales no autorizados."
+    ],
+    "ejemplo": "Se prohíbe enviar historias clínicas por WhatsApp y se enseña a usar el portal seguro.",
+    "evidencia": "Material de formación y comunicación interna sobre canales permitidos.",
+    "error": "Publicar la política sin explicar cómo se traduce en el trabajo diario.",
+    "esfuerzo": "bajo",
+    "impacto": 3
+  },
+  "14.5": {
+    "que": "Enseñar cómo se filtran datos sin querer: correos mal dirigidos, impresoras, pantallas y USB.",
+    "pasos": [
+      "Muestra los incidentes más comunes en la entidad.",
+      "Define hábitos concretos: revisar destinatarios, bloquear pantalla, recoger impresiones.",
+      "Refuerza el mensaje con recordatorios visuales."
+    ],
+    "ejemplo": "Se instalan recordatorios junto a las impresoras y se revisa un caso de correo mal enviado.",
+    "evidencia": "Material de la campaña y registro de incidentes de exposición.",
+    "error": "Hablar solo de ataques externos y no de los errores cotidianos.",
+    "esfuerzo": "bajo",
+    "impacto": 3
+  },
+  "14.6": {
+    "que": "Que todos sepan reconocer un incidente y a quién avisar de inmediato.",
+    "pasos": [
+      "Publica un canal único de reporte y un número de contacto.",
+      "Explica qué señales indican un posible incidente.",
+      "Confirma al reportante que su aviso fue recibido."
+    ],
+    "ejemplo": "Se crea el correo seguridad@entidad.gov.co y se pega un sticker con el número en cada equipo.",
+    "evidencia": "Cartel o comunicación con el canal de reporte y registro de casos recibidos.",
+    "error": "Castigar a quien reporta un clic equivocado, lo que hace que la próxima vez nadie avise.",
+    "esfuerzo": "bajo",
+    "impacto": 4
+  },
+  "14.7": {
+    "que": "Enseñar a la gente a notar que su equipo no se está actualizando o tiene el antivirus apagado.",
+    "pasos": [
+      "Muestra dónde se ve el estado de actualizaciones y antivirus.",
+      "Indica a quién avisar cuando aparece una alerta.",
+      "Incluye esta revisión en la lista de chequeo de soporte."
+    ],
+    "ejemplo": "Se enseña a revisar el ícono de seguridad de Windows y a reportar si aparece en rojo.",
+    "evidencia": "Guía corta de revisión y registro de reportes recibidos.",
+    "error": "Asumir que el usuario nunca va a mirar el estado del equipo.",
+    "esfuerzo": "bajo",
+    "impacto": 3
+  },
+  "14.8": {
+    "que": "Explicar por qué no se deben usar redes públicas abiertas para trabajar con datos de la entidad.",
+    "pasos": [
+      "Explica el riesgo del wifi abierto y de los cargadores USB desconocidos.",
+      "Entrega alternativas: datos móviles, VPN corporativa o equipo asignado.",
+      "Incluye la regla en la política de uso aceptable."
+    ],
+    "ejemplo": "Los funcionarios en campo usan la VPN de la entidad sobre datos móviles y no el wifi del café.",
+    "evidencia": "Política de uso aceptable y material de formación.",
+    "error": "Prohibir sin dar una alternativa que permita trabajar.",
+    "esfuerzo": "bajo",
+    "impacto": 3
+  },
+  "15.1": {
+    "que": "Tener una lista de proveedores que acceden a datos o sistemas, con el servicio que prestan y su responsable.",
+    "pasos": [
+      "Recolecta contratos y servicios de nube, soporte y software.",
+      "Registra qué datos o accesos tiene cada proveedor.",
+      "Revisa la lista cada año y actualiza los contactos."
+    ],
+    "ejemplo": "Una entidad lista su proveedor de hosting, el de facturación y el de soporte de red con sus accesos.",
+    "evidencia": "Inventario de proveedores con servicio, datos tratados y contacto.",
+    "error": "Olvidar los servicios en la nube que se contrataron con tarjeta de crédito sin pasar por compras.",
+    "esfuerzo": "bajo",
+    "impacto": 4
+  },
+  "17.1": {
+    "que": "Tener personas designadas y disponibles para atender un incidente de seguridad.",
+    "pasos": [
+      "Designa un responsable principal y un suplente por área.",
+      "Publica sus contactos y horarios de disponibilidad.",
+      "Revisa la designación cuando cambie el personal."
+    ],
+    "ejemplo": "Se designa un líder de incidentes de TI y un suplente de la oficina de seguridad, con acta.",
+    "evidencia": "Acta de designación y directorio de contactos actualizado.",
+    "error": "Suponer que el jefe de TI atenderá todo sin haberlo designado formalmente.",
+    "esfuerzo": "bajo",
+    "impacto": 4
+  },
+  "17.2": {
+    "que": "Mantener actualizados los contactos para reportar un incidente, dentro y fuera de la entidad.",
+    "pasos": [
+      "Arma un directorio con TI, dirección, jurídica, comunicaciones y proveedores críticos.",
+      "Incluye los canales alternativos si el correo o la red fallan.",
+      "Revísalo cada trimestre y pruébalo en un ejercicio."
+    ],
+    "ejemplo": "El directorio incluye celulares del proveedor de internet y del hosting, porque el correo puede estar caído.",
+    "evidencia": "Directorio con fecha de revisión y prueba de contacto.",
+    "error": "Tener solo correos institucionales que dependen del mismo sistema comprometido.",
+    "esfuerzo": "bajo",
+    "impacto": 3
+  },
+  "17.3": {
+    "que": "Tener un proceso conocido para que cualquiera reporte un incidente sin miedo y con respuesta.",
+    "pasos": [
+      "Publica cómo reportar y qué información enviar.",
+      "Define quién recibe, clasifica y responde en cuánto tiempo.",
+      "Registra todos los reportes, incluso los que resultan ser falsas alarmas."
+    ],
+    "ejemplo": "El reporte llega a una mesa de ayuda que abre un ticket y escala a seguridad en menos de una hora.",
+    "evidencia": "Procedimiento publicado y registro de reportes con su atención.",
+    "error": "Tener un buzón que nadie revisa y responder días después.",
+    "esfuerzo": "bajo",
+    "impacto": 4
+  }
+}

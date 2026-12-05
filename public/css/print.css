@@ -1,0 +1,34 @@
+/* Impresión: checklist en blanco y diligenciada, informes.
+   A4 y Carta, blanco y negro legible. */
+@page {
+  size: A4;
+  margin: 14mm 12mm 16mm;
+}
+
+@media print {
+  html, body { height: auto; }
+  body { font-size: 10.5pt; line-height: 1.35; }
+  .content { max-width: none; }
+  .page-head p { max-width: none; }
+  .card { border: 1px solid #b8c2cc; padding: 10px 12px; margin-bottom: 8px; }
+  .grid, .grid-2, .grid-3, .grid-4 { display: block; }
+  .grid > * { margin-bottom: 8px; }
+  .btn, .chip, .seg, .search, input, select, textarea { display: none !important; }
+  .badge { border: 1px solid #999; background: none !important; color: #000 !important; }
+  .badge svg { display: none; }
+  .progress { border: 1px solid #999; background: none; }
+  .progress > i { background: #555; }
+  .list-row { break-inside: avoid; border-color: #ccc; }
+  .details, .details[open] { border-color: #ccc; }
+  .details > summary { background: none !important; }
+  .details .chev { display: none; }
+  h1 { font-size: 16pt; }
+  h2 { font-size: 12pt; }
+  h3 { font-size: 10.5pt; }
+  .print-title { display: block !important; margin-bottom: 10px; }
+  .print-title .micro { color: #444; }
+  .firma { display: block !important; margin-top: 22px; border-top: 1px solid #000; width: 60%; padding-top: 4px; font-size: 9pt; }
+  .page-break { break-before: page; }
+}
+
+.print-title, .firma { display: none; }
